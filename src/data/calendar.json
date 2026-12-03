@@ -1,31 +1,31 @@
 {
-  "year_month": "2026-11",
+  "year_month": "2026-12",
   "year": 2026,
-  "month": 11,
-  "announcement_url": "https://zzz.mihoyo.com/news/167152",
-  "published_at": "2026-11-01 12:00:00",
-  "share_url": "https://minas.mihoyo.com/d/ee7764d6ac53469daedf/",
-  "updated_at": "2026-11-01T09:13:43.105674+00:00",
+  "month": 12,
+  "announcement_url": "https://zzz.mihoyo.com/news/167545",
+  "published_at": "2026-12-01 11:30:00",
+  "share_url": "https://minas.mihoyo.com/d/a80b8e3e98e8468286aa/",
+  "updated_at": "2026-12-03T00:31:12.991825+00:00",
   "images": {
     "desktop": {
       "format": "PNG",
       "width": 2560,
       "height": 1440,
-      "original_sha256": "7de5fb4d848a3ca3708ac62bb4b1d2227bf79a8c79f9d083bdf15e81572b7645",
-      "sha256": "cb73d0663564d2df2cce3b452c2acef2651c337f6ddad3e34f10c17ce6c4b28e",
-      "name": "11月月历壁纸_PC版.png",
-      "bytes": 5621793,
-      "download_url": "https://minas.mihoyo.com/d/ee7764d6ac53469daedf/files/?p=%2F11%E6%9C%88%E6%9C%88%E5%8E%86%E5%A3%81%E7%BA%B8_PC%E7%89%88.png&dl=1"
+      "original_sha256": "7338d1d90020db8990b104af59416aab9ec567234049af6ee20bdb732eb8645d",
+      "sha256": "bda27b9e9b4305e32a19ecc062d08be8f0d71be7d17b8661b8675a26371a4d26",
+      "name": "12月月历壁纸_PC版.png",
+      "bytes": 5617349,
+      "download_url": "https://minas.mihoyo.com/d/a80b8e3e98e8468286aa/files/?p=%2F12%E6%9C%88%E6%9C%88%E5%8E%86%E5%A3%81%E7%BA%B8_PC%E7%89%88.png&dl=1"
     },
     "mobile": {
       "format": "PNG",
       "width": 1290,
       "height": 2796,
-      "original_sha256": "0728870762c03025f7a867e5f43d320e797351c81a8ffb334e3d1f13c01d268a",
-      "sha256": "c1951975772a7c1c71200da90aa4c6a80cba47c3ee18a1ac398bb7e762b59f01",
-      "name": "11月月历壁纸_手机版.png",
-      "bytes": 4713300,
-      "download_url": "https://minas.mihoyo.com/d/ee7764d6ac53469daedf/files/?p=%2F11%E6%9C%88%E6%9C%88%E5%8E%86%E5%A3%81%E7%BA%B8_%E6%89%8B%E6%9C%BA%E7%89%88.png&dl=1"
+      "original_sha256": "1ad392a1272a44c2a39149ad823b554cbd30cb0f8d6cad9a3f772a72b363d3f1",
+      "sha256": "0ab29e654f5816e13b99a159fbfb4151205a5123ea385680bf9d8d92fb605d62",
+      "name": "12月月历壁纸_手机版.png",
+      "bytes": 4861196,
+      "download_url": "https://minas.mihoyo.com/d/a80b8e3e98e8468286aa/files/?p=%2F12%E6%9C%88%E6%9C%88%E5%8E%86%E5%A3%81%E7%BA%B8_%E6%89%8B%E6%9C%BA%E7%89%88.png&dl=1"
     }
   }
 }
