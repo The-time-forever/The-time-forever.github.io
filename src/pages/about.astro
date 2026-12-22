@@ -77,33 +77,15 @@ const skillGroups: { title: string; items: { name: string; level: 1 | 2 | 3 }[] 
   },
 ];
 
-const agentGroups = [
-  {
-    title: 'CLI',
-    label: 'CLI Agent 使用经验',
-    items: [
-      'Claude Code', 'Codex', 'Grok Build', 'Pi Coding Agent', 'Hermes Agent', 'MiMo Code',
-      'GitHub Copilot CLI', 'Gemini CLI', 'Kilo Code CLI', 'Qoder CLI', 'DeepCode CLI', 'Cline',
-      'MysteryCode', 'OpenCode', 'Reasonix', 'RepoWiki',
-    ],
-  },
-  {
-    title: 'IDE',
-    label: 'IDE Agent 使用经验',
-    items: ['Cursor', 'Windsurf', 'Trae', 'Qoder'],
-  },
-  {
-    title: 'Desktop',
-    label: 'Desktop Agent 使用经验',
-    items: ['ChatGPT', 'Claude Desktop', 'Cherry Studio', 'Grok Bot', 'OpenCode', 'Perplexity'],
-  },
+const agentTools = [
+  'Claude Code', 'Codex', 'OpenCode', 'Grok Build', 'Hermes', 'WorkBuddy',
 ];
 ---
 
 <EditorialLayout title="关于我 · The Time Forever" activeKey="about">
   <Fragment slot="head">
     <meta name="description" content="关于我 — The Time Forever，西安交通大学自动化本科在读，记录学习过程，发布教程。" />
-    <link rel="stylesheet" href="/assets/css/about.css?v=20261222-editorial2" />
+    <link rel="stylesheet" href="/assets/css/about.css?v=20261221-agentmerge" />
   </Fragment>
   <main>
     <section class="profile" aria-labelledby="about-title">
@@ -168,25 +150,19 @@ const agentGroups = [
             </dd>
           </div>
         ))}
+        <div class="row">
+          <dt>Agent 工具</dt>
+          <dd>
+            <ul class="skills">
+              {agentTools.map(item => <li>{item}</li>)}
+            </ul>
+          </dd>
+        </div>
       </dl>
     </section>
 
-    <section class="chapter" aria-labelledby="agent-title">
-      <h2 id="agent-title"><span>03</span>Agent 使用经验<i lang="en">Agent Experience</i></h2>
-      <div class="agents">
-        {agentGroups.map(group => (
-          <div>
-            <h3>{group.title} <sup>{group.items.length}</sup></h3>
-            <ul aria-label={group.label}>
-              {group.items.map(item => <li>{item}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <section class="chapter" aria-labelledby="contact-title">
-      <h2 id="contact-title"><span>04</span>联系方式<i lang="en">Contact</i></h2>
+      <h2 id="contact-title"><span>03</span>联系方式<i lang="en">Contact</i></h2>
       <ul class="contact-list">
         <li>
           <a href="https://github.com/The-time-forever" target="_blank" rel="noreferrer" aria-label="GitHub · @The-time-forever">
