@@ -111,12 +111,12 @@
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose blockquote :is(p, li) { margin-block: .3em; }
 /* Keep introductory source notes compact, leaving ordinary quotations intact. */
-.prose > blockquote:first-child:has(> p + p > strong:only-child):has(> ul) {
+.prose > blockquote:first-child:has(> p:first-child > strong:only-child):has(> ul) {
   font-size: .87em;
   line-height: 1.65;
   margin-bottom: 1.4em;
 }
-.prose > blockquote:first-child:has(> p + p > strong:only-child):has(> ul) > p {
+.prose > blockquote:first-child:has(> p:first-child > strong:only-child):has(> ul) > p {
   display: inline;
   margin-right: .4em;
 }
