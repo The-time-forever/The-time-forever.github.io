@@ -16,7 +16,7 @@ import 'cn-fontsource-lxgw-neo-xi-hei-regular/font.css';
 
 interface Props {
   title: string;
-  activeKey: 'home' | 'posts';
+  activeKey: 'home' | 'posts' | 'about';
 }
 const { title, activeKey } = Astro.props;
 const Brand = activeKey === 'home' ? 'h1' : 'div';

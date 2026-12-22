@@ -1,103 +1,118 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import BaseLayout from './BaseLayout.astro';
+import type { MarkdownHeading } from 'astro';
+import EditorialLayout from './EditorialLayout.astro';
 import GiscusComments from '../components/GiscusComments.astro';
 import MathJaxConfig from '../components/MathJaxConfig.astro';
 
 interface Props {
   post: CollectionEntry<'posts'>;
+  headings: MarkdownHeading[];
 }
 
-const { post } = Astro.props;
-const { title, date, math, mermaid, tabs } = post.data;
-const { author } = post.data;
-
-// 按需加载：仅当 frontmatter 显式声明 math/mermaid/tabs: true 时加载对应资源，避免正文正则误判
-const needs_math = math === true;
-const needs_mermaid = mermaid === true;
-const needs_tabs = tabs === true;
-
-// YYYY-MM-DD 格式化（schema 已保证 date 为纯 YYYY-MM-DD 字符串，无时区歧义）
-const dateStr = date;
+const { post, headings } = Astro.props;
+const { title, date, author, categories, tags, description, math, mermaid, tabs } = post.data;
+const sections = headings.filter(heading => heading.depth === 2);
+// 分栏教程和已有正文目录的文章沿用自己的导航。
+const showOutline = !tabs && sections.length > 1 && !sections.some(heading => heading.text === '目录');
 ---
-<BaseLayout title={`${title} | The Time Forever`} particleField busuanzi>
-<Fragment slot="head">
-    <link rel="stylesheet" href="/assets/css/blog.css?v=20260723-archive-bg">
-    <link rel="stylesheet" href="/assets/css/post.css?v=20260916-code-copy">
-    <script is:inline src="/assets/js/code-copy.js?v=20260916-code-copy" defer></script>
-
-    {needs_math && (
+<EditorialLayout title={title + ' | The Time Forever'} activeKey="posts">
+  <Fragment slot="head">
+    {description && <meta name="description" content={description} />}
+    <link rel="stylesheet" href="/assets/css/post.css?v=20261222-reader2" />
+    <script is:inline src="/assets/js/code-copy.js?v=20261222-prose" defer></script>
+    {math && (
       <>
-        {/* MathJax Configuration */}
         <MathJaxConfig />
-        <script is:inline type="text/javascript" id="MathJax-script" async src="/assets/js/mathjax.js"></script>
+        <script is:inline id="MathJax-script" async src="/assets/js/mathjax.js"></script>
       </>
     )}
-
-    {needs_mermaid && (
+    {mermaid && <script is:inline src="/assets/js/mermaid-renderer.js?v=20261222-ink" defer></script>}
+    {tabs && (
       <>
-        {/* Mermaid：仅加载渲染器，2.8MB mermaid.min.js 由渲染器在图进入视口时懒加载 */}
-        <script is:inline src="/assets/js/mermaid-renderer.js?v=20260808-lazy" defer></script>
-      </>
-    )}
-
-    {needs_tabs && (
-      <>
-        {/* 长文分 Tab 展示（不用侧边栏），样式复用站点主题变量 */}
-        <link rel="stylesheet" href="/assets/css/tabs.css?v=20260916-back-btn-inline">
+        <link rel="stylesheet" href="/assets/css/tabs.css?v=20261222-prose" />
         <script is:inline src="/assets/js/tabs.js?v=20260916-back-btn-inline" defer></script>
       </>
     )}
-</Fragment>
+  </Fragment>
 
-    {/* Canvas 背景：不影响可访问性 */}
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-    {/* 返回首页按钮 */}
-    <a href="/posts" class="home-btn">← 返回文章列表</a>
-
-    {/* 文章页专属主题切换按钮（与顶部条样式不同，使用 lucide sun/moon 图标） */}
-    <button class="theme-toggle" type="button" aria-label="切换日间/夜间模式" title="切换日间/夜间模式">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-    </button>
-
-    <div class="glass-container">
-        <h1>{title}</h1>
-        <p class="post-meta">
-            {author && <>{author} · </>}发布于 {dateStr}
-            <span class="view-count" id="busuanzi_container_page_pv" style="display:none">
-                ·
-                <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <span id="busuanzi_value_page_pv"></span> 次阅读
-            </span>
-        </p>
-
-        <slot />
-
-        {/* Giscus 评论区 */}
-        <div class="post-comments">
-            <GiscusComments />
+  <main>
+    <article class:list={['story', { 'with-outline': showOutline }]}>
+      <header class="story-head">
+        <div class="topics">
+          <a href="/posts/">{categories?.join(' · ') || '文章归档'}</a>
+          {!!tags?.length && <span>{tags.join(' · ')}</span>}
         </div>
+        <h1>{title}</h1>
+        <div class="byline">
+          {author && <span>{author}</span>}
+          <time datetime={date}>{date}</time>
+          <span id="busuanzi_container_page_pv" style="display:none">
+            <span id="busuanzi_value_page_pv"></span> 次阅读
+          </span>
+        </div>
+      </header>
+      {showOutline && (
+        <aside class="outline">
+          <details open>
+            <summary>目录 <i lang="en">Contents</i></summary>
+            <nav aria-label="文章目录">
+              {sections.map(({ slug, text }, index) => (
+                <a href={'#' + slug}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  {text.replace(/^\d+[.、]\s+/, '')}
+                </a>
+              ))}
+            </nav>
+            <a class="archive-link" href="/posts/">← 文章归档</a>
+          </details>
+        </aside>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+      <div class="story-end">
+        <a href="/posts/">← 文章归档</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <section class="post-comments" aria-label="文章评论">
+        <GiscusComments />
+      </section>
+    </article>
+  </main>
+</EditorialLayout>
 
-    </div>
+<script>
+  const outline = document.querySelector<HTMLDetailsElement>('.outline details');
+  if (outline) {
+    const narrow = window.matchMedia('(max-width: 960px)');
+    const links = [...outline.querySelectorAll<HTMLAnchorElement>('nav a')];
+    const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let active = -1;
 
-</BaseLayout>
+    function highlight() {
+      let current = -1;
+      headings.forEach((heading, i) => {
+        if (heading && heading.getBoundingClientRect().top <= 90) current = i;
+      });
+      if (current === active) return;
+      links[active]?.removeAttribute('aria-current');
+      active = current;
+      const link = links[active];
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      const nav = link.parentElement!;
+      if (link.offsetTop < nav.scrollTop || link.offsetTop + link.offsetHeight > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTop = link.offsetTop - nav.clientHeight / 3;
+      }
+    }
+
+    outline.open = !narrow.matches;
+    narrow.addEventListener('change', () => { outline.open = !narrow.matches; });
+    outline.addEventListener('click', event => {
+      if (narrow.matches && (event.target as Element).closest('a')) outline.open = false;
+    });
+    window.addEventListener('scroll', highlight, { passive: true });
+    highlight();
+  }
+</script>

@@ -1,4 +1,4 @@
-/* 文章内 Tab 切换（frontmatter: tabs: true），复用 post.css/blog.css 的主题变量 */
+/* 文章内 Tab 切换（frontmatter: tabs: true），复用 post.css 的主题变量 */
 .tab-group {
     margin: 1.5em 0;
 }
@@ -49,7 +49,7 @@
     margin-top: 0;
 }
 
-/* 嵌套子 tab：用胶囊按钮和第一层的下划线风格区分开 */
+/* 嵌套子 tab：用实色按钮和第一层的下划线风格区分开 */
 .tab-panel > .tab-group {
     margin: 0;
 }
@@ -62,9 +62,9 @@
 
 .tab-panel > .tab-group > .tab-list > .tab-btn {
     padding: 6px 14px;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    background: var(--card-bg);
+    border: 1px solid var(--hairline);
+    border-radius: 0;
+    background: var(--wash);
 }
 
 .tab-panel > .tab-group > .tab-list > .tab-btn[aria-selected="true"] {
@@ -91,9 +91,9 @@
     font-size: 0.9rem;
     font-family: inherit;
     color: var(--muted);
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
+    background: var(--wash);
+    border: 1px solid var(--hairline);
+    border-radius: 0;
     cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
@@ -127,25 +127,25 @@
     padding: 10px 20px;
     font-size: 0.9rem;
     font-family: inherit;
-    color: var(--home-btn-text);
+    color: var(--text);
     background: color-mix(in srgb, var(--bg) 82%, transparent);
-    border: 1px solid var(--home-btn-border);
-    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    border-radius: 0;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .back-to-tabs-btn:hover {
-    background: var(--home-btn-hover-bg);
-    color: var(--home-btn-hover-text);
-    border-color: var(--home-btn-hover-border);
+    background: var(--wash);
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
-.glass-container .tab-panel figure {
+.prose .tab-panel figure {
     margin: 1em 0;
 }
 
-.glass-container .tab-panel figcaption {
+.prose .tab-panel figcaption {
     margin-top: 0.5em;
     text-align: center;
     color: var(--muted);
