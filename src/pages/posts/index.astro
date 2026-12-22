@@ -16,10 +16,17 @@ const categories = [
   '全部',
   ...categoryOrder.filter((category) => posts.some((post) => post.data.categories?.includes(category))),
 ];
+const categoryAbbr: Record<string, string> = {
+  全部: 'ALL',
+  技术: 'TECH',
+  笔记: 'NOTE',
+  工具: 'TOOL',
+  写作: 'WRITE',
+};
 ---
 <EditorialLayout title="文章归档 · The Time Forever" activeKey="posts">
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/css/posts-archive.css?v=20261222-search3" />
+    <link rel="stylesheet" href="/assets/css/posts-archive.css?v=20261221-filter-abbr" />
   </Fragment>
   <main>
     <div class="archive-head">
@@ -45,7 +52,7 @@ const categories = [
     <div class="archive-tools">
       <div class="filters" role="group" aria-label="文章分类">
         {categories.map((category, i) => (
-          <button type="button" data-filter={i ? category : ''} aria-pressed={i === 0 ? 'true' : 'false'}>{category}</button>
+          <button type="button" data-filter={i ? category : ''} aria-pressed={i === 0 ? 'true' : 'false'}>{category}<i lang="en" aria-hidden="true">{categoryAbbr[category]}</i></button>
         ))}
       </div>
     </div>

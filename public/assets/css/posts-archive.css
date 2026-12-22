@@ -82,13 +82,23 @@ main button { cursor: pointer; }
 .search-close svg { width: 22px; }
 .filters { gap: min(4vw, 56px); }
 .filters button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .42em;
   font: 700 clamp(16px, 1.5vw, 20px) var(--serif);
   padding-block: 10px;
   cursor: pointer;
   border-bottom: 3px solid transparent;
 }
+.filters button i {
+  font: italic 600 .78em/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .08em;
+  color: var(--site-muted);
+  transition: color .18s ease;
+}
 .filters [aria-pressed='true'] { color: var(--site-accent); border-color: currentColor; }
 .filters button:hover, #empty-state button { color: var(--site-accent); }
+.filters [aria-pressed='true'] i, .filters button:hover i { color: inherit; }
 
 .year-group:not([hidden]) {
   display: grid;
@@ -131,7 +141,8 @@ li:first-child .entry { padding-top: 8px; }
   #archive-search:not([hidden]) { padding-block: 6px; margin-bottom: 4px; }
   #post-search { font-size: 16px; }
   .filters { width: 100%; gap: 0; justify-content: space-between; padding-bottom: 4px; }
-  .filters button { font-size: clamp(13px, 3.7vw, 16px); }
+  .filters button { font-size: clamp(13px, 3.7vw, 16px); gap: .32em; }
+  .filters button i { font-size: .74em; letter-spacing: .04em; }
   .year-group:not([hidden]) { display: block; margin-block: 0; scroll-margin-top: 0; }
   .year {
     top: 0;
