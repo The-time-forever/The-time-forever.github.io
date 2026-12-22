@@ -5,10 +5,17 @@
 }
 
 :root[data-theme='light'] {
-  --site-paper: #faf7ef;
-  --site-ink: #191916;
-  --site-accent: #126763;
-  --site-muted: #625f57;
+  --site-paper: #f8f6f0;
+  --site-ink: #201d1b;
+  --site-accent: #a63828;
+  --site-muted: #69625b;
+}
+
+:root[data-theme='dark'] {
+  --site-paper: #1c1918;
+  --site-ink: #f1ebe1;
+  --site-accent: #f08b76;
+  --site-muted: #b7aaa1;
 }
 
 * { box-sizing: border-box; }
