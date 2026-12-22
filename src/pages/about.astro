@@ -2,32 +2,7 @@
 import { Image } from 'astro:assets';
 import EditorialLayout from '../layouts/EditorialLayout.astro';
 import avatar from '../assets/images/avatar/avatar.png';
-
-// 次元倾向转速表：0 = 纯三次元（左端），1 = 纯二次元（右端），0.5 = 中线
-const gaugeValue = 0.75;
-const GAUGE_CX = 100;
-const GAUGE_CY = 100;
-const GAUGE_R = 80;
-
-// 取值 t（0–1）映射到半圆上的点，t = 0 在左端，t = 1 在右端
-const gaugePoint = (t: number, r: number) => {
-  const angle = Math.PI * (1 - t);
-  return {
-    x: +(GAUGE_CX + r * Math.cos(angle)).toFixed(2),
-    y: +(GAUGE_CY - r * Math.sin(angle)).toFixed(2),
-  };
-};
-const gaugeArc = (from: number, to: number) => {
-  const a = gaugePoint(from, GAUGE_R);
-  const b = gaugePoint(to, GAUGE_R);
-  return `M${a.x} ${a.y} A${GAUGE_R} ${GAUGE_R} 0 0 1 ${b.x} ${b.y}`;
-};
-const gaugeTicks = Array.from({ length: 21 }, (_, i) => {
-  const major = i % 5 === 0;
-  const outer = gaugePoint(i / 20, GAUGE_R - 6);
-  const inner = gaugePoint(i / 20, GAUGE_R - (major ? 18 : 12));
-  return { major, x1: outer.x, y1: outer.y, x2: inner.x, y2: inner.y };
-});
+import SignalSearch from '../components/SignalSearch.astro';
 
 const courseGroups = [
   {
@@ -48,160 +23,172 @@ const courseGroups = [
   },
 ];
 
-// 熟练程度档位：了解 / 熟悉 / 精通，请如实标注以便他人评估协作可能
-const SKILL_LEVELS = ['了解', '熟悉', '精通'];
-const skillGroups: { title: string; items: { name: string; level: 1 | 2 | 3 }[] }[] = [
-  {
-    title: '编程语言',
-    items: [
-      { name: 'C 语言', level: 2 },
-      { name: 'Python', level: 2 },
-      { name: 'JavaScript / TypeScript', level: 2 },
-    ],
-  },
-  {
-    title: '前端与站点',
-    items: [
-      { name: 'HTML / CSS', level: 2 },
-      { name: 'Astro', level: 2 },
-    ],
-  },
-  {
-    title: '工具与写作',
-    items: [
-      { name: 'Git / GitHub', level: 2 },
-      { name: 'Markdown', level: 2 },
-      { name: 'LaTeX', level: 2 },
-      { name: 'Linux / WSL2', level: 2 },
-    ],
-  },
+const skillGroups = [
+  { title: '编程语言', items: ['C 语言', 'Python', 'JavaScript / TypeScript'] },
+  { title: '前端与站点', items: ['HTML / CSS', 'Astro'] },
+  { title: '工具与写作', items: ['Git / GitHub', 'Markdown', 'LaTeX', 'Linux / WSL2'] },
+  { title: 'Agent 工具', items: ['Claude Code', 'Codex', 'OpenCode', 'Grok Build', 'Hermes', 'WorkBuddy'] },
 ];
 
-const agentTools = [
-  'Claude Code', 'Codex', 'OpenCode', 'Grok Build', 'Hermes', 'WorkBuddy',
+const credentialGroups = [
+  {
+    issuer: 'OpenAI Academy',
+    entries: [
+      {
+        title: 'AI Foundations',
+        href: 'https://www.credential.net/204574131',
+        issued: '2026-12-18',
+      },
+    ],
+  },
+  {
+    issuer: 'Claude Academy',
+    entries: [
+      {
+        title: 'Claude Code 101',
+        href: 'https://academy.claude.com/verify/11a303c93b25a06e80834571c4f6748d',
+        issued: '2026-10-12',
+      },
+      {
+        title: 'Introduction to Claude Cowork',
+        href: 'https://academy.claude.com/verify/fcf242d5150a615decee2d13507e6b73',
+        issued: '2026-10-12',
+      },
+      {
+        title: 'AI capabilities and limitations',
+        href: 'https://academy.claude.com/verify/deac4f7af02b90d88e60565b0cec797d',
+        issued: '2026-10-11',
+      },
+      {
+        title: 'AI Fluency: Framework and foundations',
+        href: 'https://academy.claude.com/verify/139a0b8c99617df0cb7af79ad327b759',
+        issued: '2026-10-11',
+      },
+    ],
+  },
 ];
 ---
 
 <EditorialLayout title="关于我 · The Time Forever" activeKey="about">
   <Fragment slot="head">
-    <meta name="description" content="关于我 — The Time Forever，西安交通大学自动化本科在读，记录学习过程，发布教程。" />
-    <link rel="stylesheet" href="/assets/css/about.css?v=20261221-wrapped" />
+    <meta name="description" content="关于我 — The Time Forever，西安交通大学自动化本科在读，记录一些学习过程，发表一些看法。" />
+    <link rel="stylesheet" href="/assets/css/about.css?v=20261222-signal" />
   </Fragment>
   <main>
     <section class="profile" aria-labelledby="about-title">
+      <h1 id="about-title">关于我 <i lang="en">About Me</i></h1>
+      <div class="portrait">
+        <Image class="avatar" src={avatar} alt="The Time Forever 头像"
+          widths={[128, 256, 400, 600]} sizes="(max-width: 740px) 36vw, (max-width: 1100px) 21vw, 228px"
+          format="webp" quality={85} loading="eager" />
+      </div>
       <div class="intro">
-        <h1 id="about-title">关于我 <i lang="en">About Me</i></h1>
-        <p>记录一些学习过程，发表一些看法。</p>
+        <p>记录一些学习过程，<span>发表一些看法。</span></p>
         <ul class="interests" aria-label="个人标签">
           <li>技术宅</li>
           <li>绝区零</li>
+          <li>AI</li>
         </ul>
       </div>
-      <Image class="avatar" src={avatar} alt="The Time Forever 头像"
-        widths={[128, 256, 400, 600]} sizes="(max-width: 700px) 30vw, (max-width: 1260px) 22vw, 270px"
-        format="webp" quality={85} loading="eager" />
-      <figure class="dimension-gauge" role="img" aria-label="次元倾向：偏向二次元">
-        <svg viewBox="0 0 200 124" aria-hidden="true">
-          <path class="gauge-track" d={gaugeArc(0, 1)}></path>
-          <path class="gauge-fill" d={gaugeArc(0.5, 1)}></path>
-          {gaugeTicks.map((tick) => (
-            <line class:list={['gauge-tick', { major: tick.major, accent: tick.x1 > GAUGE_CX }]} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2}></line>
-          ))}
-          <line class="gauge-divider" x1={GAUGE_CX} y1={GAUGE_CY} x2={GAUGE_CX} y2={GAUGE_CY - GAUGE_R - 10}></line>
-          <g class="gauge-needle" style={`--needle-angle: ${(gaugeValue - 0.5) * 180}deg`}>
-            <path d={`M${GAUGE_CX - 3.5} ${GAUGE_CY} L${GAUGE_CX} ${GAUGE_CY - GAUGE_R + 12} L${GAUGE_CX + 3.5} ${GAUGE_CY} Z`}></path>
-          </g>
-          <circle class="gauge-hub" cx={GAUGE_CX} cy={GAUGE_CY} r="6"></circle>
-          <text class="gauge-label" x={GAUGE_CX - GAUGE_R} y="120" text-anchor="middle">三次元</text>
-          <text class="gauge-label" x={GAUGE_CX + GAUGE_R} y="120" text-anchor="middle">二次元</text>
-        </svg>
-      </figure>
+      <SignalSearch />
+      <div class="links">
+        <a href="https://github.com/The-time-forever">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0 0 4h14M4 5v15M9 3v7l3-2 3 2V3" />
+          </svg>
+          GitHub 主页
+        </a>
+        <a href="/rss.xml">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10" />
+            <circle cx="5" cy="19" r="1.5" fill="currentColor" />
+          </svg>
+          RSS 订阅
+        </a>
+      </div>
     </section>
+    <div class="resume">
+      <section class="chapter" aria-labelledby="education-title">
+        <h2 id="education-title">教育背景<i lang="en">Education</i></h2>
+        <div>
+          <h3 class="school">西安交通大学 <span>自动化 · 本科在读</span></h3>
+          <dl aria-label="主修课程">
+            {courseGroups.map(group => (
+              <div class="row">
+                <dt>{group.title}</dt>
+                <dd>{group.items.map((item, index) => (
+                  <span class="course">{item}{index < group.items.length - 1 && '、'}</span>
+                ))}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-    <section class="chapter" aria-labelledby="education-title">
-      <h2 id="education-title"><span>01</span>教育背景<i lang="en">Education</i></h2>
-      <div>
-        <h3 class="school">西安交通大学 <span>自动化 · 本科在读</span></h3>
-        <dl aria-label="主修课程">
-          {courseGroups.map(group => (
+      <section class="chapter" aria-labelledby="skills-title">
+        <h2 id="skills-title">专业技能<i lang="en">Skills</i></h2>
+        <dl>
+          {skillGroups.map(group => (
             <div class="row">
               <dt>{group.title}</dt>
-              <dd>{group.items.map((item, index) => (
-                <span class="course">{item}{index < group.items.length - 1 && '、'}</span>
-              ))}</dd>
+              <dd>
+                <ul class="skills">
+                  {group.items.map(item => <li>{item}</li>)}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>
-      </div>
-    </section>
+      </section>
 
-    <section class="chapter" aria-labelledby="skills-title">
-      <h2 id="skills-title"><span>02</span>专业技能<i lang="en">Skills</i></h2>
-      <dl>
-        {skillGroups.map(group => (
-          <div class="row">
-            <dt>{group.title}</dt>
-            <dd>
-              <ul class="skills">
-                {group.items.map(item => (
-                  <li>{item.name} <small>{SKILL_LEVELS[item.level - 1]}</small></li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-        <div class="row">
-          <dt>Agent 工具</dt>
-          <dd>
-            <ul class="skills">
-              {agentTools.map(item => <li>{item}</li>)}
-            </ul>
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="chapter" aria-labelledby="contact-title">
-      <h2 id="contact-title"><span>03</span>联系方式<i lang="en">Contact</i></h2>
-      <div class="contact-panel">
-        <ul class="contact-list">
-          <li>
-            <a href="https://github.com/The-time-forever" target="_blank" rel="noreferrer" aria-label="GitHub · @The-time-forever">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"></path>
-              </svg>
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">@The-time-forever</span>
-              <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9"></path>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a href="/rss.xml" aria-label="RSS 订阅">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M4 11a9 9 0 0 1 9 9"></path>
-                <path d="M4 4a16 16 0 0 1 16 16"></path>
-                <circle cx="5" cy="19" r="1.5" fill="currentColor"></circle>
-              </svg>
-              <span class="contact-label">RSS 订阅</span>
-              <span class="contact-value">/rss.xml</span>
-              <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9"></path>
-              </svg>
-            </a>
-          </li>
-        </ul>
+      <section class="chapter" aria-labelledby="credentials-title">
+        <h2 id="credentials-title">课程证书<i lang="en">Credentials</i></h2>
+        <dl class="credentials">
+          {credentialGroups.map(group => (
+            <div class="issuer">
+              <dt lang="en">{group.issuer}</dt>
+              <dd>
+                <ul>
+                  {group.entries.map(entry => (
+                    <li>
+                      <a href={entry.href} target="_blank" rel="noreferrer">
+                        <span lang="en">{entry.title}</span>
+                        <time datetime={entry.issued} aria-label={'颁发日期 ' + entry.issued}>{entry.issued.replaceAll('-', '.')}</time>
+                        <span class="verify-arrow" aria-hidden="true">↗︎</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section class="chapter" aria-labelledby="wrapped-title">
+        <h2 id="wrapped-title">GitHub 年度回顾<i lang="en">Year in Review</i></h2>
         <figure class="wrapped">
-          <figcaption><span>GitHub Wrapped 2026</span><i lang="en">Year in Review</i></figcaption>
           <a href="https://git-wrapped.com/2026/The-time-forever" target="_blank" rel="noreferrer">
-            <img
+            <img id="wrapped-card"
               src="https://git-wrapped.com/api/github/wrapped-card?username=The-time-forever&amp;theme=1"
               alt="@The-time-forever's GitHub Wrapped 2026" width="600" height="315"
               loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </a>
         </figure>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 </EditorialLayout>
+
+<script>
+  const card = document.querySelector<HTMLImageElement>('#wrapped-card')!;
+  const url = new URL(card.src);
+
+  function syncWrappedTheme() {
+    // Git Wrapped 的 0 和 1 分别对应黑底和浅色底。
+    url.searchParams.set('theme', document.documentElement.dataset.theme === 'dark' ? '0' : '1');
+    if (card.src !== url.href) card.src = url.href;
+  }
+
+  syncWrappedTheme();
+  document.addEventListener('site-theme-change', syncWrappedTheme);
+</script>
