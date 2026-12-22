@@ -1,17 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteStats from '../components/SiteStats.astro';
-import SiteTopbar from '../components/SiteTopbar.astro';
-import avatar from '../assets/images/avatar/avatar.png';
-import '@fontsource/bodoni-moda/latin-700.css';
-import '@fontsource/bodoni-moda/latin-700-italic.css';
-import '@fontsource/bodoni-moda/latin-800.css';
-import '@fontsource/cormorant-garamond/latin-600-italic.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/noto-serif-sc/700.css';
-import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css';
-import 'cn-fontsource-lxgw-neo-xi-hei-regular/font.css';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { getPostUrl } from '../utils/permalink';
 import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/images/homepage/hero-calendar-desktop.jpg';
@@ -69,98 +58,80 @@ function getExcerpt(post: (typeof allPosts)[number]): string {
   return stripMarkdown(stripHtml(paragraph ?? ''));
 }
 
-const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
-  .toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
 ---
-<BaseLayout title="The Time Forever" guestbook busuanzi>
+<EditorialLayout title="The Time Forever" activeKey="home">
   <Fragment slot="head">
     <meta name="description" content="The Time Forever — 记录生活、学习与思考" />
-    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-type" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-split" />
   </Fragment>
-  <div class="edition" id="top">
-    <SiteTopbar activeKey="home">
-      <a slot="identity" class="identity" href="/about/" aria-label="前往关于我">
-        <Image src={avatar} widths={[64, 128]} sizes="64px" format="webp" alt="" loading="eager" />
-        <span>记录生活、学习与思考</span>
-      </a>
-      <h1 slot="brand"><a href="#top">The Time Forever</a></h1>
-      <time slot="issue" datetime={calendar.year_month}>{month}. {calendar.year}</time>
-    </SiteTopbar>
-    <main>
-      <section class="hero" aria-label="首页主视觉">
-        <picture class="hero-picture">
-          <source
-            media="(max-width: 600px)"
-            srcset={mobileSrcset}
-            sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
-          />
-          <Image
-            class="hero-media"
-            src={heroDesktop}
-            alt={calendarAlt}
-            widths={[640, 1280, 1920, 2560]}
-            sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
-            format="webp"
-            quality={75}
-            loading="eager"
-          />
-        </picture>
-      </section>
+  <main>
+    <section class="hero" aria-label="首页主视觉">
+      <picture class="hero-picture">
+        <source
+          media="(max-width: 600px)"
+          srcset={mobileSrcset}
+          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+        />
+        <Image
+          class="hero-media"
+          src={heroDesktop}
+          alt={calendarAlt}
+          widths={[640, 1280, 1920, 2560]}
+          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+          format="webp"
+          quality={75}
+          loading="eager"
+        />
+      </picture>
+    </section>
 
-      <section id="articles" aria-labelledby="articles-title">
-        <div class="section-topline">
-          <h2 id="articles-title">最新文章 <i lang="en">Recent Posts</i></h2>
-          <a href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
-        </div>
+    <section id="articles" aria-labelledby="articles-title">
+      <div class="section-topline">
+        <h2 id="articles-title">最新文章 <i lang="en">Recent Posts</i></h2>
+        <a href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
+      </div>
 
-        {featured && (
-          <article class="featured-post">
-            <a class="featured-media" href={featured.data.redirect_to ?? getPostUrl(featured)}
-              target={featured.data.redirect_to ? '_blank' : undefined} tabindex="-1" aria-hidden="true">
-              <Image src={banner} alt="" loading="lazy" widths={[240, 480, 800, 1200]}
-                sizes="(max-width: 700px) 100vw, 36vw" format="webp" />
-            </a>
+      {featured && (
+        <article class="featured-post">
+          <a class="featured-media" href={featured.data.redirect_to ?? getPostUrl(featured)}
+            target={featured.data.redirect_to ? '_blank' : undefined} tabindex="-1" aria-hidden="true">
+            <Image src={banner} alt="" loading="lazy" widths={[240, 480, 800, 1200]}
+              sizes="(max-width: 700px) 100vw, 36vw" format="webp" />
+          </a>
+          <div>
+            <div class="eyeline">{[featured.data.featured ? '置顶' : '最新', ...(featured.data.categories ?? [])].join(' / ')}</div>
+            <h3>
+              <a href={featured.data.redirect_to ?? getPostUrl(featured)}
+                target={featured.data.redirect_to ? '_blank' : undefined}>{featured.data.title}</a>
+            </h3>
+            <p>{truncate(getExcerpt(featured), 120)}</p>
+            <div class="meta">
+              <time datetime={featured.data.date}>{featured.data.date}</time>
+              {featured.data.tags?.join(' · ')}
+            </div>
+          </div>
+        </article>
+      )}
+
+      <ol start="2">
+        {recentPosts.map((post, idx) => (
+          <li>
+            <span class="number" aria-hidden="true">{String(idx + 2).padStart(2, '0')}</span>
             <div>
-              <div class="eyeline">{[featured.data.featured ? '置顶' : '最新', ...(featured.data.categories ?? [])].join(' / ')}</div>
+              <div class="eyeline">{post.data.categories?.join(' / ') || post.data.tags?.[0]}</div>
               <h3>
-                <a href={featured.data.redirect_to ?? getPostUrl(featured)}
-                  target={featured.data.redirect_to ? '_blank' : undefined}>{featured.data.title}</a>
+                <a href={post.data.redirect_to ?? getPostUrl(post)}
+                  target={post.data.redirect_to ? '_blank' : undefined}>{post.data.title}</a>
               </h3>
-              <p>{truncate(getExcerpt(featured), 120)}</p>
+              <p>{truncate(getExcerpt(post), 120)}</p>
               <div class="meta">
-                <time datetime={featured.data.date}>{featured.data.date}</time>
-                {featured.data.tags?.join(' · ')}
+                <time datetime={post.data.date}>{post.data.date}</time>
+                {post.data.tags?.join(' · ')}
               </div>
             </div>
-          </article>
-        )}
-
-        <ol start="2">
-          {recentPosts.map((post, idx) => (
-            <li>
-              <span class="number" aria-hidden="true">{String(idx + 2).padStart(2, '0')}</span>
-              <div>
-                <div class="eyeline">{post.data.categories?.join(' / ') || post.data.tags?.[0]}</div>
-                <h3>
-                  <a href={post.data.redirect_to ?? getPostUrl(post)}
-                    target={post.data.redirect_to ? '_blank' : undefined}>{post.data.title}</a>
-                </h3>
-                <p>{truncate(getExcerpt(post), 120)}</p>
-                <div class="meta">
-                  <time datetime={post.data.date}>{post.data.date}</time>
-                  {post.data.tags?.join(' · ')}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </main>
-    <footer>
-      <a class="signature" href="#top">The Time Forever ↑</a>
-      <i>All the world's a stage, and all the men and women merely players.</i>
-      <SiteStats variant="homepage" />
-      <a href="/rss.xml">RSS ↗</a>
-    </footer>
-  </div>
-</BaseLayout>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</EditorialLayout>
