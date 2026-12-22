@@ -1,89 +1,67 @@
-(function () {
-  var root = document.documentElement;
-  var panel = document.getElementById("guestbook-panel");
-  var closeButton = document.getElementById("guestbook-close");
-  var overlay = document.getElementById("guestbook-overlay");
-  var triggers = Array.prototype.slice.call(
-    document.querySelectorAll("[data-open-guestbook]")
-  );
-  var giscusLoaded = false;
-  var activeTrigger = null;
+(() => {
+  const panel = document.querySelector('#guestbook-panel');
+  const triggers = document.querySelectorAll('[data-open-guestbook]');
+  if (!panel || !triggers.length) return;
 
-  if (!panel || !closeButton || !overlay || triggers.length === 0) return;
+  const close = panel.querySelector('#guestbook-close');
+  const frame = panel.querySelector('#guestbook-discussion');
+  const status = panel.querySelector('.guestbook-status');
+  const retry = panel.querySelector('.guestbook-retry');
+  let opener;
+  let timeout;
 
-  function loadGiscus() {
-    if (giscusLoaded) return;
-
-    var script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", "The-time-forever/The-time-forever.github.io");
-    script.setAttribute("data-repo-id", "R_kgDOQXvq9w");
-    script.setAttribute("data-category", "General");
-    script.setAttribute("data-category-id", "DIC_kwDOQXvq984CzpQ2");
-    script.setAttribute("data-mapping", "specific");
-    script.setAttribute("data-term", "Guestbook");
-    script.setAttribute("data-strict", "0");
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-emit-metadata", "0");
-    script.setAttribute("data-input-position", "top");
-    script.setAttribute(
-      "data-theme",
-      window.siteTheme
-        ? window.siteTheme.giscusTheme(window.siteTheme.current())
-        : root.dataset.theme === "light"
-          ? "noborder_light"
-          : "transparent_dark"
-    );
-    script.setAttribute("data-lang", "zh-CN");
-    script.setAttribute("crossorigin", "anonymous");
-    script.async = true;
-    panel.querySelector(".giscus").appendChild(script);
-    giscusLoaded = true;
+  function loadDiscussion() {
+    retry.hidden = true;
+    status.hidden = false;
+    status.textContent = '正在加载留言…';
+    frame.src = frame.dataset.src + '&theme=' + document.documentElement.dataset.theme;
+    timeout = setTimeout(showError, 15000);
   }
 
-  function openGuestbook(trigger) {
-    activeTrigger = trigger || activeTrigger;
-    panel.classList.add("active");
-    overlay.classList.add("active");
-    panel.setAttribute("aria-hidden", "false");
-    panel.removeAttribute("inert");
-    triggers.forEach(function (item) {
-      item.setAttribute("aria-expanded", "true");
-    });
-    loadGiscus();
-    closeButton.focus({ preventScroll: true });
+  function showError() {
+    clearTimeout(timeout);
+    status.textContent = '暂时无法加载留言，请稍后重试。';
+    retry.hidden = false;
   }
 
-  function closeGuestbook(moveFocus) {
-    panel.classList.remove("active");
-    overlay.classList.remove("active");
-    panel.setAttribute("aria-hidden", "true");
-    panel.setAttribute("inert", "");
-    triggers.forEach(function (item) {
-      item.setAttribute("aria-expanded", "false");
-    });
-
-    if (moveFocus && activeTrigger) {
-      activeTrigger.focus({ preventScroll: true });
-    }
+  function syncTheme() {
+    const widget = frame.contentDocument?.querySelector('.giscus-frame');
+    const theme = window.siteTheme.giscusTheme(window.siteTheme.current());
+    widget?.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
   }
 
-  triggers.forEach(function (trigger) {
-    trigger.addEventListener("click", function (event) {
-      event.preventDefault();
-      openGuestbook(trigger);
-    });
+  frame.addEventListener('guestbook-error', showError);
+  frame.addEventListener('guestbook-ready', () => {
+    clearTimeout(timeout);
+    status.hidden = true;
+    retry.hidden = true;
+    syncTheme();
+  });
+  document.addEventListener('site-theme-change', syncTheme);
+  retry.addEventListener('click', () => {
+    close.focus({ preventScroll: true });
+    loadDiscussion();
   });
 
-  closeButton.addEventListener("click", function () {
-    closeGuestbook(true);
+  triggers.forEach(trigger => trigger.addEventListener('click', event => {
+    event.preventDefault();
+    opener = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    panel.inert = false;
+    panel.setAttribute('aria-hidden', 'false');
+    panel.showModal();
+    close.focus({ preventScroll: true });
+    if (!frame.hasAttribute('src')) loadDiscussion();
+  }));
+
+  close.addEventListener('click', () => panel.close());
+  panel.addEventListener('click', event => {
+    if (event.target === panel && event.clientX < panel.getBoundingClientRect().left) panel.close();
   });
-  overlay.addEventListener("click", function () {
-    closeGuestbook(true);
+  panel.addEventListener('close', () => {
+    panel.inert = true;
+    panel.setAttribute('aria-hidden', 'true');
+    opener?.setAttribute('aria-expanded', 'false');
+    opener?.focus({ preventScroll: true });
   });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && panel.classList.contains("active")) {
-      closeGuestbook(true);
-    }
-  });
-}());
+})();

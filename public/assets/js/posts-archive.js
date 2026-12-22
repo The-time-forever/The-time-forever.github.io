@@ -62,7 +62,7 @@
     else search.focus();
   });
   document.addEventListener('keydown', event => {
-    if (event.isComposing || document.querySelector('#guestbook-panel.active')) return;
+    if (event.isComposing || document.querySelector('#guestbook-panel[open]')) return;
     if (event.key === 'Escape' && !panel.hidden) {
       event.preventDefault();
       closeSearch();
