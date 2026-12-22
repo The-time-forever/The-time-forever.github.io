@@ -11,7 +11,11 @@ for (const post of posts) {
   byYear.get(year)!.push(post);
 }
 const groups = [...byYear];
-const categories = ['全部', '技术折腾', '学术写作', '工具效率', '知识笔记'];
+const categoryOrder = ['技术', '笔记', '工具', '写作'] as const;
+const categories = [
+  '全部',
+  ...categoryOrder.filter((category) => posts.some((post) => post.data.categories?.includes(category))),
+];
 ---
 <EditorialLayout title="文章归档 · The Time Forever" activeKey="posts">
   <Fragment slot="head">
@@ -52,7 +56,7 @@ const categories = ['全部', '技术折腾', '学术写作', '工具效率', '�
           <ol>
             {entries.map((post) => {
               const { data } = post;
-              const cats = data.categories?.length ? data.categories : ['知识笔记'];
+              const cats = data.categories?.length ? data.categories : ['笔记'];
               const tags = data.tags ?? [];
               return (
                 <li data-category={cats.join(' ')} data-search={[data.title, ...tags, ...cats, data.date].join(' ').toLowerCase()}>

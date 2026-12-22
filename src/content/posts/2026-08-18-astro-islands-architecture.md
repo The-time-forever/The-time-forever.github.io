@@ -1,6 +1,7 @@
 ---
 title: "群岛之上：Astro Islands 架构的原理、演化与生态"
 date: 2026-08-18
+categories: [技术]
 author: Adam
 permalink: /posts/2026/08/18/astro-islands-architecture/
 tags:

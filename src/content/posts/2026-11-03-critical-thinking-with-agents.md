@@ -4,7 +4,7 @@ date: 2026-11-03
 author: Addy Osmani
 description: 讨论如何在 Agent 工作流中保持独立判断，通过事先提出假设、核查证据和审查关键决策来守住批判性思维。
 permalink: /posts/2026/11/03/critical-thinking-with-agents/
-categories: [知识笔记]
+categories: [技术]
 tags: [Agent, 批判性思维]
 ---
 

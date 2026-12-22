@@ -4,7 +4,7 @@ date: 2026-09-15
 author: Adam
 description: "Claude Code 与 Codex 接入 DeepSeek API 的完整专题指南，覆盖安装、配置、推理档位，以及 Git 和 Node.js 环境准备。"
 permalink: /posts/2026/09/15/deepseek-api-guide/
-categories: [技术折腾]
+categories: [技术]
 tags: [DeepSeek, Claude Code, Codex, API]
 tabs: true
 ---

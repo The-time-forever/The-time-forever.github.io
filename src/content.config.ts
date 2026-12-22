@@ -14,7 +14,7 @@ const posts = defineCollection({
     ),
     author: z.string().optional(),
     description: z.string().optional(),
-    categories: z.array(z.enum(['技术折腾', '学术写作', '工具效率', '知识笔记'])).optional(),
+    categories: z.array(z.enum(['技术', '笔记', '工具', '写作'])).optional(),
     featured: z.boolean().optional(),
     tags: z.array(z.string()).max(4).optional(),
     permalink: z.string().optional(),

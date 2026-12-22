@@ -4,7 +4,7 @@ date: 2026-02-03
 author: Adam
 description: 从环境搭建到反爬处理，讲解如何用 Playwright 稳定采集动态网页数据。
 permalink: /posts/2026/02/03/playwright-spider-guide/
-categories: [技术折腾]
+categories: [技术]
 tags: [爬虫, Playwright, 自动化]
 ---
 
