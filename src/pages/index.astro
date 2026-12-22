@@ -4,9 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteStats from '../components/SiteStats.astro';
 import SiteTopbar from '../components/SiteTopbar.astro';
 import avatar from '../assets/images/avatar/avatar.png';
+import '@fontsource/bodoni-moda/latin-700.css';
+import '@fontsource/bodoni-moda/latin-700-italic.css';
 import '@fontsource/bodoni-moda/latin-800.css';
-import '@fontsource/bodoni-moda/latin-800-italic.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/noto-serif-sc/700.css';
+import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css';
+import 'cn-fontsource-lxgw-neo-xi-hei-regular/font.css';
 import { getPostUrl } from '../utils/permalink';
 import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/images/homepage/hero-calendar-desktop.jpg';
@@ -70,7 +75,7 @@ const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
 <BaseLayout title="The Time Forever" guestbook busuanzi>
   <Fragment slot="head">
     <meta name="description" content="The Time Forever — 记录生活、学习与思考" />
-    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261221-vermilion" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-type" />
   </Fragment>
   <div class="edition" id="top">
     <SiteTopbar activeKey="home">

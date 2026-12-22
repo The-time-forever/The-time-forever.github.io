@@ -14,8 +14,12 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/noto-serif-sc": "^5.3.2",
+    "@free-fonts/zhuque-fangsong": "^1.0.0",
     "astro": "^7.4.12",
+    "cn-fontsource-lxgw-neo-xi-hei-regular": "^1.0.1",
     "remark-math": "^6.0.0",
     "remark-slug": "^7.0.1",
     "remark-toc": "^9.0.0"
