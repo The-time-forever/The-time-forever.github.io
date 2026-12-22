@@ -1,0 +1,63 @@
+/* Giscus runs in its own document. The site theme controller supplies the palette. */
+main {
+  --line: color-mix(in srgb, var(--ink) 26%, var(--paper));
+  --wash: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --hover: color-mix(in srgb, var(--ink) 22%, var(--accent));
+  --color-fg-default: var(--ink);
+  --color-fg-muted: var(--muted);
+  --color-fg-subtle: var(--muted);
+  --color-canvas-default: var(--paper);
+  --color-canvas-overlay: var(--paper);
+  --color-canvas-inset: var(--wash);
+  --color-canvas-subtle: var(--wash);
+  --color-border-default: var(--line);
+  --color-border-muted: var(--line);
+  --color-neutral-muted: var(--wash);
+  --color-accent-fg: var(--accent);
+  --color-accent-emphasis: var(--accent);
+  --color-accent-muted: color-mix(in srgb, var(--accent) 42%, transparent);
+  --color-accent-subtle: var(--tint);
+  --color-btn-primary-text: var(--paper);
+  --color-btn-primary-bg: var(--accent);
+  --color-btn-primary-border: var(--accent);
+  --color-btn-primary-hover-bg: var(--hover);
+  --color-btn-primary-hover-border: var(--hover);
+  --color-btn-primary-selected-bg: var(--hover);
+  --color-btn-primary-disabled-bg: var(--wash);
+  --color-btn-primary-disabled-border: var(--line);
+  --color-btn-primary-disabled-text: var(--muted);
+  --color-btn-text: var(--ink);
+  --color-btn-bg: var(--paper);
+  --color-btn-border: var(--line);
+  --color-btn-hover-bg: var(--tint);
+  --color-btn-hover-border: var(--accent);
+  --color-btn-active-bg: var(--tint);
+  --color-btn-selected-bg: var(--tint);
+  --color-action-list-item-default-hover-bg: var(--wash);
+  --color-segmented-control-bg: var(--wash);
+  --color-segmented-control-button-bg: var(--paper);
+  --color-segmented-control-button-selected-border: var(--line);
+  --color-social-reaction-bg-hover: var(--wash);
+  --color-social-reaction-bg-reacted-hover: var(--tint);
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* Override the widget's rounded border utilities. */
+main .gsc-comment > .color-border-primary {
+  border-width: 1px 0 0 !important;
+  border-radius: 0 !important;
+}
+
+main form.gsc-comment-box, main .gsc-comment-box :is(.gsc-comment-box-textarea, .btn), main .gsc-replies {
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+
+main :is(.gsc-reactions-count, .gsc-comments-count, .gsc-comment-author) {
+  font-family: Georgia, 'Songti SC', SimSun, serif;
+}
+
+main .gsc-comment-content { line-height: 1.8; }
+main a:not(.btn):hover { color: var(--accent); }
+main ::selection { background: var(--tint); color: var(--ink); }

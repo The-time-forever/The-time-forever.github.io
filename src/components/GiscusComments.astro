@@ -1,5 +1,4 @@
-<script is:inline
-  src="https://giscus.app/client.js"
+<div class="giscus"
   data-repo="The-time-forever/The-time-forever.github.io"
   data-repo-id="R_kgDOQXvq9w"
   data-category="General"
@@ -9,9 +8,16 @@
   data-reactions-enabled="1"
   data-emit-metadata="0"
   data-input-position="top"
-  data-theme="noborder_light"
   data-lang="zh-CN"
   data-loading="lazy"
-  crossorigin="anonymous"
-  async
-></script>
+></div>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.querySelector('.post-comments .giscus');
+    const client = document.createElement('script');
+    client.src = 'https://giscus.app/client.js';
+    client.crossOrigin = 'anonymous';
+    Object.assign(client.dataset, container.dataset, { theme: await window.siteTheme.giscusTheme() });
+    container.after(client);
+  });
+</script>

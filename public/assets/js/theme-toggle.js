@@ -7,8 +7,33 @@
     return root.dataset.theme === "dark" ? "dark" : "light";
   }
 
-  function giscusTheme(theme) {
-    return theme === "dark" ? "transparent_dark" : "noborder_light";
+  let giscusStyles;
+
+  async function giscusTheme() {
+    // A data URL lets the cross-origin widget use the same CSS in local previews
+    // and on GitHub Pages. Keep its built-in theme if the stylesheet is unavailable.
+    giscusStyles ??= fetch('/assets/css/giscus.css?v=20261222-paper')
+      .then(response => response.ok ? response.text() : null)
+      .catch(() => null);
+    const styles = await giscusStyles;
+    const mode = currentTheme();
+    let theme = mode === 'dark' ? 'transparent_dark' : 'noborder_light';
+    if (styles) {
+      const palette = getComputedStyle(root);
+      const colors = ['paper', 'ink', 'muted', 'accent'].map(name =>
+        '--' + name + ':' + palette.getPropertyValue('--site-' + name) + ';'
+      ).join('');
+      const css = '@import url("https://giscus.app/themes/' + mode + '.css");' +
+        'main{color-scheme:' + mode + ';' + colors + '}' + styles;
+      theme = 'data:text/css;charset=utf-8,' + encodeURIComponent(css.trim().replace(/\s+/g, ' '));
+    }
+    return theme;
+  }
+
+  async function syncGiscusFrame(frame) {
+    if (!frame?.contentWindow) return;
+    const theme = await giscusTheme();
+    frame.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
   }
 
   function syncControls(theme) {
@@ -20,14 +45,8 @@
     });
   }
 
-  function syncGiscus(theme) {
-    document.querySelectorAll("iframe.giscus-frame").forEach(function (frame) {
-      if (!frame.contentWindow) return;
-      frame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: giscusTheme(theme) } } },
-        "https://giscus.app"
-      );
-    });
+  function syncGiscus() {
+    document.querySelectorAll('iframe.giscus-frame').forEach(syncGiscusFrame);
   }
 
   function syncDependentModules(theme) {
@@ -35,7 +54,7 @@
     if (typeof window.renderMermaidForTheme === "function") {
       window.renderMermaidForTheme(theme);
     }
-    syncGiscus(theme);
+    syncGiscus();
   }
 
   function applyTheme(theme, persist) {
@@ -63,12 +82,11 @@
         applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
       });
     });
-
-    var observer = new MutationObserver(function () {
-      syncGiscus(currentTheme());
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
   });
+
+  document.addEventListener('load', function (event) {
+    if (event.target.matches?.('iframe.giscus-frame')) syncGiscusFrame(event.target);
+  }, true);
 
   window.addEventListener("storage", function (event) {
     if (event.key === STORAGE_KEY &&
@@ -80,6 +98,7 @@
   window.siteTheme = {
     apply: applyTheme,
     current: currentTheme,
-    giscusTheme: giscusTheme
+    giscusTheme: giscusTheme,
+    syncGiscusFrame: syncGiscusFrame
   };
 }());

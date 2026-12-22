@@ -26,8 +26,7 @@
 
   function syncTheme() {
     const widget = frame.contentDocument?.querySelector('.giscus-frame');
-    const theme = window.siteTheme.giscusTheme(window.siteTheme.current());
-    widget?.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
+    window.siteTheme.syncGiscusFrame(widget);
   }
 
   frame.addEventListener('guestbook-error', showError);

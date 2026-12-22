@@ -45,7 +45,13 @@
         window.frameElement.dispatchEvent(new Event('guestbook-ready'));
       }
     });
-    document.body.append(client);
+    async function loadGuestbook() {
+      if (window.frameElement && parent.siteTheme) {
+        client.dataset.theme = await parent.siteTheme.giscusTheme();
+      }
+      document.body.append(client);
+    }
+    loadGuestbook();
   </script>
 </body>
 </html>
