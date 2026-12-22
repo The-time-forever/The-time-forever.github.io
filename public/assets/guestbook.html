@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言板 · The Time Forever</title>
+  <style>
+    body { margin: 0; }
+    html { overflow: hidden; }
+    .giscus-frame { display: block; width: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <!-- Separate document keeps the Giscus client from replacing article comments. -->
+  <div class="giscus"></div>
+  <script>
+    const client = document.createElement('script');
+    client.src = 'https://giscus.app/client.js';
+    client.crossOrigin = 'anonymous';
+    Object.assign(client.dataset, {
+      repo: 'The-time-forever/The-time-forever.github.io',
+      repoId: 'R_kgDOQXvq9w',
+      category: 'General',
+      categoryId: 'DIC_kwDOQXvq984CzpQ2',
+      mapping: 'specific',
+      term: 'Guestbook',
+      strict: '0',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      lang: 'zh-CN',
+      theme: new URLSearchParams(location.search).get('theme') === 'dark' ? 'transparent_dark' : 'noborder_light'
+    });
+    client.onerror = () => window.frameElement?.dispatchEvent(new Event('guestbook-error'));
+    let ready = false;
+    window.addEventListener('message', event => {
+      if (!window.frameElement || event.origin !== 'https://giscus.app') return;
+      if (event.source !== document.querySelector('.giscus-frame')?.contentWindow) return;
+      const height = Number(event.data?.giscus?.resizeHeight);
+      if (!Number.isFinite(height) || height <= 0) return;
+      window.frameElement.style.height = Math.ceil(height) + 'px';
+      if (!ready) {
+        ready = true;
+        window.frameElement.dispatchEvent(new Event('guestbook-ready'));
+      }
+    });
+    document.body.append(client);
+  </script>
+</body>
+</html>

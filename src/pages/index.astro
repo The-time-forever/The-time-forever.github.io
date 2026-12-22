@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteStats from '../components/SiteStats.astro';
-import SiteSidebar from '../components/SiteSidebar.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { getPostUrl } from '../utils/permalink';
 import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/images/homepage/hero-calendar-desktop.jpg';
@@ -29,11 +27,6 @@ const allPosts = (await getCollection('posts')).sort(
 const featured = allPosts.find((p) => p.data.featured) ?? allPosts[0]; // 显式置顶优先，否则取最新
 const recentPosts = featured ? allPosts.filter((p) => p !== featured).slice(0, 4) : []; // 排除置顶文章
 
-// 工具函数：格式化日期为 YYYY-MM-DD（schema 已保证 date 为纯 YYYY-MM-DD 字符串，无时区歧义）
-function formatDate(d: string): string {
-  return d;
-}
-
 // 工具函数：去除 HTML 标签和换行
 function stripHtml(s: string): string {
   return s.replace(/<[^>]*>/g, '').replace(/\n/g, '').trim();
@@ -57,151 +50,88 @@ function truncate(s: string, len: number): string {
   return s.slice(0, len) + '…';
 }
 
-// 工具函数：获取文章 excerpt（Astro 默认渲染的 excerpt 来自 markdown 中第一个空行之前的内容）
-// 但 Jekyll 的 excerpt 是文章第一段（到第一个空行）。Astro content collection 无 excerpt 字段时需自行提取。
-// 这里用 post.body 的首个正文段落作为 excerpt，跳过标题行
-function getExcerpt(post: { body: string }): string {
-  const body = post.body;
-  const lines = body.split('\n');
-  let excerpt = '';
-  let inExcerpt = false;
-  for (const line of lines) {
-    if (line.trim() === '') {
-      if (inExcerpt) break;
-      continue;
-    }
-    // 跳过 Markdown 标题行（## 一句话总结 等），取其后的首个正文段落
-    if (/^#{1,6}\s/.test(line)) {
-      continue;
-    }
-    inExcerpt = true;
-    excerpt += line + ' ';
-  }
-  return stripMarkdown(stripHtml(excerpt.trim()));
+function getExcerpt(post: (typeof allPosts)[number]): string {
+  if (post.data.description?.trim()) return post.data.description.trim();
+  const paragraph = (post.body ?? '').split(/\r?\n\s*\r?\n/)
+    .map((part) => part.trim())
+    .find((part) => part && !/^(?:#|>|---|`{3}|!\[)/.test(part));
+  return stripMarkdown(stripHtml(paragraph ?? ''));
 }
 
-// 工具函数：categories 归一化为数组
-function categoriesArr(c: unknown): string[] {
-  if (!c) return [];
-  if (Array.isArray(c)) return c;
-  return [String(c)];
-}
 ---
-<BaseLayout title="The Time Forever" guestbook busuanzi>
+<EditorialLayout title="The Time Forever" activeKey="home">
   <Fragment slot="head">
-    <meta
-      name="description"
-      content="The Time Forever — 记录生活、学习与思考"
-    />
-    <link rel="stylesheet" href="/assets/css/homepage.css?v=20260813-avatar-anchor" />
+    <meta name="description" content="The Time Forever — 记录生活、学习与思考" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-split" />
   </Fragment>
-    <SiteSidebar />
+  <main>
+    <section class="hero" aria-label="首页主视觉">
+      <picture class="hero-picture">
+        <source
+          media="(max-width: 600px)"
+          srcset={mobileSrcset}
+          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+        />
+        <Image
+          class="hero-media"
+          src={heroDesktop}
+          alt={calendarAlt}
+          widths={[640, 1280, 1920, 2560]}
+          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+          format="webp"
+          quality={75}
+          loading="eager"
+        />
+      </picture>
+    </section>
 
-    <main class="page" id="top">
-      <section class="hero" aria-label="首页主视觉">
-        <picture class="hero-picture">
-          <source
-            media="(max-width: 760px)"
-            srcset={mobileSrcset}
-            sizes="100vw"
-          />
-          <Image
-            class="hero-media"
-            src={heroDesktop}
-            alt={calendarAlt}
-            widths={[640, 1280, 1920, 2560]}
-            sizes="100vw"
-            format="webp"
-            quality={75}
-            loading="eager"
-          />
-        </picture>
-      </section>
+    <section id="articles" aria-labelledby="articles-title">
+      <div class="section-topline">
+        <h2 id="articles-title">最新文章 <i lang="en">Recent Posts</i></h2>
+        <a href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
+      </div>
 
-      <section id="articles" aria-labelledby="articles-title">
-        <div class="content-shell">
-          <div class="section-topline">
-            <h2 class="section-heading" id="articles-title">最新文章</h2>
-            <a class="section-link" href="/posts/">
-              查看全部文章 →
-              <svg class="section-arrow" viewBox="0 0 150 12" aria-hidden="true">
-                <path d="M0 6H148M143 1L148 6L143 11" fill="none" stroke="currentColor" stroke-width="1" />
-              </svg>
-            </a>
+      {featured && (
+        <article class="featured-post">
+          <a class="featured-media" href={featured.data.redirect_to ?? getPostUrl(featured)}
+            target={featured.data.redirect_to ? '_blank' : undefined} tabindex="-1" aria-hidden="true">
+            <Image src={banner} alt="" loading="lazy" widths={[240, 480, 800, 1200]}
+              sizes="(max-width: 700px) 100vw, 36vw" format="webp" />
+          </a>
+          <div>
+            <div class="eyeline">{[featured.data.featured ? '置顶' : '最新', ...(featured.data.categories ?? [])].join(' / ')}</div>
+            <h3>
+              <a href={featured.data.redirect_to ?? getPostUrl(featured)}
+                target={featured.data.redirect_to ? '_blank' : undefined}>{featured.data.title}</a>
+            </h3>
+            <p>{truncate(getExcerpt(featured), 120)}</p>
+            <div class="meta">
+              <time datetime={featured.data.date}>{featured.data.date}</time>
+              {featured.data.tags?.join(' · ')}
+            </div>
           </div>
+        </article>
+      )}
 
-          {featured && (
-            <article class="featured-post">
-              <a
-                class="featured-media"
-                href={featured.data.redirect_to ?? getPostUrl(featured)}
-                target={featured.data.redirect_to ? '_blank' : undefined}
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <Image
-                  src={banner}
-                  alt="时间、知识与思考主题的黑白漫画横幅"
-                  loading="lazy"
-                  widths={[240, 480, 800, 1200]}
-                  sizes="(max-width: 760px) 100vw, 40vw"
-                  format="webp"
-                />
-              </a>
-              <div class="featured-copy">
-                <span class="eyeline">
-                  置顶{categoriesArr(featured.data.categories).length > 0 ? ` · ${categoriesArr(featured.data.categories).join(' · ')}` : ''}
-                </span>
-                <h3>
-                  <a
-                    href={featured.data.redirect_to ?? getPostUrl(featured)}
-                    target={featured.data.redirect_to ? '_blank' : undefined}
-                  >{featured.data.title}</a>
-                </h3>
-                <p>{truncate(stripHtml(getExcerpt(featured)), 120)}</p>
-                <div class="featured-meta">
-                  <time datetime={formatDate(featured.data.date)}>{formatDate(featured.data.date)}</time>
-                  {(featured.data.tags?.length ?? 0) > 0 && <span>{featured.data.tags?.join(' · ')}</span>}
-                </div>
+      <ol start="2">
+        {recentPosts.map((post, idx) => (
+          <li>
+            <span class="number" aria-hidden="true">{String(idx + 2).padStart(2, '0')}</span>
+            <div>
+              <div class="eyeline">{post.data.categories?.join(' / ') || post.data.tags?.[0]}</div>
+              <h3>
+                <a href={post.data.redirect_to ?? getPostUrl(post)}
+                  target={post.data.redirect_to ? '_blank' : undefined}>{post.data.title}</a>
+              </h3>
+              <p>{truncate(getExcerpt(post), 120)}</p>
+              <div class="meta">
+                <time datetime={post.data.date}>{post.data.date}</time>
+                {post.data.tags?.join(' · ')}
               </div>
-            </article>
-          )}
-
-          <ol class="post-list">
-            {recentPosts.map((post, idx) => (
-              <li class="post-row">
-                <span class="post-number">{String(idx + 2).padStart(2, '0')}</span>
-                <time class="post-date" datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
-                <h3 class="post-title">
-                  <a
-                    href={post.data.redirect_to ?? getPostUrl(post)}
-                    target={post.data.redirect_to ? '_blank' : undefined}
-                  >{post.data.title}</a>
-                </h3>
-                <p class="post-excerpt">{truncate(stripHtml(getExcerpt(post)), 90)}</p>
-                <span class="post-tags">
-                  {(post.data.tags?.length ?? 0) > 0
-                    ? post.data.tags?.join(' · ')
-                    : categoriesArr(post.data.categories).length > 0
-                      ? categoriesArr(post.data.categories).join(' · ')
-                      : '随笔'}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <footer class="site-footer content-shell">
-        <span class="footer-brand">The Time Forever</span>
-        <span class="footer-motto">All the world's a stage, and all the men and women merely players.</span>
-        <SiteStats variant="homepage" />
-        <span class="footer-links">
-          <a href="/posts/">文章</a> ·
-          <a href="https://github.com/the-time-forever" target="_blank" rel="noreferrer">GitHub</a>
-        </span>
-      </footer>
-    </main>
-
-    <script is:inline src="/assets/js/homepage.js?v=20260813-avatar-anchor" defer></script>
-</BaseLayout>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</EditorialLayout>

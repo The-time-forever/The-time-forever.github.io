@@ -28,8 +28,10 @@ const links: Array<{
 ];
 ---
 <header class="topbar" data-site-topbar data-menu-open="false">
-  <a class="brand" href="/">The Time Forever</a>
+  <slot name="identity" />
+  <slot name="brand"><a class="brand" href="/">The Time Forever</a></slot>
   <div class="topbar-actions">
+    <slot name="issue" />
     <nav class="nav" id="site-topbar-navigation" aria-label="主要导航">
       {links.map((link) => {
         if (link.isGuestbook) {
@@ -47,7 +49,7 @@ const links: Array<{
             href={link.href}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noreferrer' : undefined}
-            aria-current={activeKey === link.key ? 'page' : undefined}>{link.label}</a>
+            aria-current={!link.external && activeKey === link.key ? 'page' : undefined}>{link.label}</a>
         );
       })}
     </nav>

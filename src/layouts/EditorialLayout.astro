@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import calendar from '../data/calendar.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteStats from '../components/SiteStats.astro';
+import SiteTopbar from '../components/SiteTopbar.astro';
+import avatar from '../assets/images/avatar/avatar.png';
+import '@fontsource/bodoni-moda/latin-700.css';
+import '@fontsource/bodoni-moda/latin-700-italic.css';
+import '@fontsource/bodoni-moda/latin-800.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/noto-serif-sc/700.css';
+import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css';
+import 'cn-fontsource-lxgw-neo-xi-hei-regular/font.css';
+
+interface Props {
+  title: string;
+  activeKey: 'home' | 'posts' | 'about';
+}
+const { title, activeKey } = Astro.props;
+const Brand = activeKey === 'home' ? 'h1' : 'div';
+const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
+  .toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
+---
+<BaseLayout title={title} guestbook busuanzi>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/assets/css/editorial.css?v=20261222-letter" />
+    <slot name="head" />
+  </Fragment>
+  <div class="edition" id="top">
+    <SiteTopbar activeKey={activeKey}>
+      <a slot="identity" class="identity" href="/about/" aria-label="前往关于我">
+        <Image src={avatar} widths={[64, 128]} sizes="64px" format="webp" alt="" loading="eager" />
+        <span>记录生活、学习与思考</span>
+      </a>
+      <Brand slot="brand" class="masthead"><a href={activeKey === 'home' ? '#top' : '/'}>The Time Forever</a></Brand>
+      <time slot="issue" datetime={calendar.year_month}>{month}. {calendar.year}</time>
+    </SiteTopbar>
+    <slot />
+    <footer>
+      <a class="signature" href="#top">The Time Forever ↑</a>
+      <i>All the world's a stage, and all the men and women merely players.</i>
+      <SiteStats variant="homepage" />
+      <a href="/rss.xml">RSS ↗</a>
+    </footer>
+  </div>
+</BaseLayout>

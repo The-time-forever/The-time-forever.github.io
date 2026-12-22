@@ -36,7 +36,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var blocks = document.querySelectorAll('.glass-container pre');
+    var blocks = document.querySelectorAll('.prose pre');
     blocks.forEach(function (pre) {
       if (pre.querySelector('.code-copy-btn')) return;
 

@@ -1,32 +1,32 @@
-// 两套主题配置：夜间沿用原霓虹青，白天用浅色纸感。
+// 两套主题配置：与文章的象牙白和朱砂色协调。
         window.mermaidConfigs = {
             dark: {
                 theme: 'dark',
                 themeVariables: {
-                    // 主要颜色 - 使用亮青色
-                    primaryColor: '#00d4ff',
-                    primaryTextColor: '#ffffff',
-                    primaryBorderColor: '#00f2ff',
+                    // 主要颜色 - 使用浅朱砂色
+                    primaryColor: '#f08b76',
+                    primaryTextColor: '#f1ebe1',
+                    primaryBorderColor: '#ef927f',
 
                     // 次要颜色 - 使用深色但不太暗
-                    secondaryColor: '#2a3f5f',
-                    secondaryTextColor: '#ffffff',
-                    secondaryBorderColor: '#00d4ff',
+                    secondaryColor: '#413832',
+                    secondaryTextColor: '#f1ebe1',
+                    secondaryBorderColor: '#f08b76',
 
                     // 第三颜色
-                    tertiaryColor: '#1e3a5f',
-                    tertiaryTextColor: '#ffffff',
-                    tertiaryBorderColor: '#00d4ff',
+                    tertiaryColor: '#28221f',
+                    tertiaryTextColor: '#f1ebe1',
+                    tertiaryBorderColor: '#f08b76',
 
                     // 线条颜色
-                    lineColor: '#00f2ff',
+                    lineColor: '#ef927f',
 
-                    // 文字颜色 - 确保所有文字都是白色
-                    textColor: '#ffffff',
-                    mainBkg: '#1a2332',
+                    // 文字颜色 - 使用暖白色
+                    textColor: '#f1ebe1',
+                    mainBkg: '#302a26',
 
                     // Git 图表特定颜色
-                    git0: '#00d4ff',
+                    git0: '#f08b76',
                     git1: '#7c4dff',
                     git2: '#ff6b6b',
                     git3: '#4ecdc4',
@@ -47,19 +47,19 @@
 
                     // 提交点颜色 - 使用黑色文字以便在亮色背景上显示
                     commitLabelColor: '#000000',
-                    commitLabelBackground: '#00d4ff',
+                    commitLabelBackground: '#f08b76',
                     commitLabelFontSize: '14px',
 
                     // 标签颜色 - 使用黑色文字
                     tagLabelColor: '#000000',
-                    tagLabelBackground: '#00d4ff',
-                    tagLabelBorder: '#00f2ff',
+                    tagLabelBackground: '#f08b76',
+                    tagLabelBorder: '#ef927f',
                     tagLabelFontSize: '12px',
 
                     // Git 标签文字颜色（确保所有标签都是黑色）
                     gitTagLabelColor: '#000000',
-                    gitTagLabelBackground: '#00d4ff',
-                    gitTagLabelBorder: '#00f2ff',
+                    gitTagLabelBackground: '#f08b76',
+                    gitTagLabelBorder: '#ef927f',
 
                     // 分支标签颜色
                     gitBranchLabel0: '#000000',
@@ -72,83 +72,83 @@
                     gitBranchLabel7: '#000000',
 
                     // 节点颜色
-                    nodeBorder: '#00f2ff',
-                    nodeTextColor: '#ffffff',
+                    nodeBorder: '#ef927f',
+                    nodeTextColor: '#f1ebe1',
 
                     // 边框和背景
-                    clusterBkg: '#1a2332',
-                    clusterBorder: '#00d4ff',
+                    clusterBkg: '#302a26',
+                    clusterBorder: '#f08b76',
 
                     // 标题颜色
-                    titleColor: '#ffffff',
+                    titleColor: '#f1ebe1',
 
                     // 边缘标签
-                    edgeLabelBackground: '#1a2332',
+                    edgeLabelBackground: '#302a26',
 
                     // 活动状态
-                    activeTaskBkgColor: '#00d4ff',
-                    activeTaskBorderColor: '#00f2ff',
+                    activeTaskBkgColor: '#f08b76',
+                    activeTaskBorderColor: '#ef927f',
 
                     // 网格颜色
                     gridColor: '#333333',
 
                     // 序列图颜色
-                    actorBorder: '#00f2ff',
-                    actorBkg: '#1a2332',
-                    actorTextColor: '#ffffff',
-                    actorLineColor: '#00d4ff',
-                    signalColor: '#ffffff',
-                    signalTextColor: '#ffffff',
-                    labelBoxBkgColor: '#1a2332',
-                    labelBoxBorderColor: '#00f2ff',
-                    labelTextColor: '#ffffff',
-                    loopTextColor: '#ffffff',
-                    noteBorderColor: '#00f2ff',
-                    noteBkgColor: '#1a2332',
-                    noteTextColor: '#ffffff',
-                    activationBorderColor: '#00f2ff',
-                    activationBkgColor: '#2a3f5f',
-                    sequenceNumberColor: '#ffffff'
+                    actorBorder: '#ef927f',
+                    actorBkg: '#302a26',
+                    actorTextColor: '#f1ebe1',
+                    actorLineColor: '#f08b76',
+                    signalColor: '#f1ebe1',
+                    signalTextColor: '#f1ebe1',
+                    labelBoxBkgColor: '#302a26',
+                    labelBoxBorderColor: '#ef927f',
+                    labelTextColor: '#f1ebe1',
+                    loopTextColor: '#f1ebe1',
+                    noteBorderColor: '#ef927f',
+                    noteBkgColor: '#302a26',
+                    noteTextColor: '#f1ebe1',
+                    activationBorderColor: '#ef927f',
+                    activationBkgColor: '#413832',
+                    sequenceNumberColor: '#f1ebe1'
                 }
             },
             light: {
                 theme: 'default',
                 themeVariables: {
-                    primaryColor: '#e0f2f0',
-                    primaryTextColor: '#123330',
-                    primaryBorderColor: '#0b7a75',
-                    secondaryColor: '#eef1f4',
+                    primaryColor: '#f4e9e0',
+                    primaryTextColor: '#201d1b',
+                    primaryBorderColor: '#a63828',
+                    secondaryColor: '#eeebe4',
                     secondaryTextColor: '#2b2b2b',
-                    secondaryBorderColor: '#7a99a8',
+                    secondaryBorderColor: '#847468',
                     tertiaryColor: '#f4f4f2',
                     tertiaryTextColor: '#2b2b2b',
                     tertiaryBorderColor: '#c9c9c4',
-                    lineColor: '#0b7a75',
+                    lineColor: '#a63828',
                     textColor: '#2b2b2b',
-                    mainBkg: '#e0f2f0',
-                    nodeBorder: '#0b7a75',
-                    nodeTextColor: '#123330',
+                    mainBkg: '#f4e9e0',
+                    nodeBorder: '#a63828',
+                    nodeTextColor: '#201d1b',
                     clusterBkg: '#f0efec',
-                    clusterBorder: '#0b7a75',
+                    clusterBorder: '#a63828',
                     titleColor: '#1a1a1a',
-                    edgeLabelBackground: '#faf9f7',
-                    actorBorder: '#0b7a75',
-                    actorBkg: '#e0f2f0',
-                    actorTextColor: '#123330',
-                    actorLineColor: '#0b7a75',
+                    edgeLabelBackground: '#f8f6f0',
+                    actorBorder: '#a63828',
+                    actorBkg: '#f4e9e0',
+                    actorTextColor: '#201d1b',
+                    actorLineColor: '#a63828',
                     signalColor: '#2b2b2b',
                     signalTextColor: '#2b2b2b',
-                    labelBoxBkgColor: '#e0f2f0',
-                    labelBoxBorderColor: '#0b7a75',
+                    labelBoxBkgColor: '#f4e9e0',
+                    labelBoxBorderColor: '#a63828',
                     labelTextColor: '#2b2b2b',
                     loopTextColor: '#2b2b2b',
-                    noteBorderColor: '#0b7a75',
+                    noteBorderColor: '#a63828',
                     noteBkgColor: '#fff8e6',
                     noteTextColor: '#2b2b2b',
-                    activationBorderColor: '#0b7a75',
-                    activationBkgColor: '#d7efec',
-                    sequenceNumberColor: '#ffffff',
-                    git0: '#0b7a75',
+                    activationBorderColor: '#a63828',
+                    activationBkgColor: '#ecdcd1',
+                    sequenceNumberColor: '#f1ebe1',
+                    git0: '#a63828',
                     git1: '#7c4dff',
                     git2: '#d1495b',
                     git3: '#2a9d8f',
