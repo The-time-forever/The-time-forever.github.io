@@ -6,7 +6,7 @@ import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/images/homepage/hero-calendar-desktop.jpg';
 import heroMobile from '../assets/images/homepage/hero-calendar-mobile.jpg';
 import calendar from '../data/calendar.json';
-import banner from '../assets/images/homepage/project-visual-banner.png';
+import banner from '../assets/images/homepage/featured-portrait.png';
 
 const calendarAlt = calendar.year
   ? `《绝区零》${calendar.year}年${calendar.month}月官方月历壁纸`
@@ -62,7 +62,7 @@ function getExcerpt(post: (typeof allPosts)[number]): string {
 <EditorialLayout title="The Time Forever" activeKey="home">
   <Fragment slot="head">
     <meta name="description" content="The Time Forever — 记录生活、学习与思考" />
-    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-split" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-portrait-fit" />
   </Fragment>
   <main>
     <section class="hero" aria-label="首页主视觉">
@@ -95,8 +95,8 @@ function getExcerpt(post: (typeof allPosts)[number]): string {
         <article class="featured-post">
           <a class="featured-media" href={featured.data.redirect_to ?? getPostUrl(featured)}
             target={featured.data.redirect_to ? '_blank' : undefined} tabindex="-1" aria-hidden="true">
-            <Image src={banner} alt="" loading="lazy" widths={[240, 480, 800, 1200]}
-              sizes="(max-width: 700px) 100vw, 36vw" format="webp" />
+            <Image src={banner} alt="" loading="lazy" widths={[104, 208, 352, 520, 704, 1044]}
+              sizes="(max-width: 700px) min(20vw, 104px), min(27vw, 348px)" format="webp" />
           </a>
           <div>
             <div class="eyeline">{[featured.data.featured ? '置顶' : '最新', ...(featured.data.categories ?? [])].join(' / ')}</div>
