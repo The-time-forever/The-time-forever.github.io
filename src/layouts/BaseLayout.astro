@@ -2,6 +2,12 @@
 import ThemeInit from '../components/ThemeInit.astro';
 import BusuanziScript from '../components/BusuanziScript.astro';
 import GuestbookPanel from '../components/GuestbookPanel.astro';
+import bodoniModa700 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-700-normal.woff2?url';
+import bodoniModa700Italic from '@fontsource/bodoni-moda/files/bodoni-moda-latin-700-italic.woff2?url';
+import bodoniModa800 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-800-normal.woff2?url';
+import cormorantGaramond600Italic from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2?url';
+import ibmPlexMono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import pinyonScript400 from '@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -19,6 +25,17 @@ const {
   busuanzi = false,
 } = Astro.props;
 
+// 展示字体声明内联在 head 中，并通过 optional 避免字体后到造成的可见替换。
+// 仅预加载首屏必需的两个拉丁字体，中文字体分片继续按需加载。
+const latinFontCss = `
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-display:optional;font-weight:700;src:url(${bodoniModa700}) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-display:optional;font-weight:700;src:url(${bodoniModa700Italic}) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-display:optional;font-weight:800;src:url(${bodoniModa800}) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-display:optional;font-weight:600;src:url(${cormorantGaramond600Italic}) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:optional;font-weight:400;src:url(${ibmPlexMono400}) format('woff2')}
+@font-face{font-family:'Pinyon Script';font-style:normal;font-display:optional;font-weight:400;src:url(${pinyonScript400}) format('woff2')}
+`;
+
 // 先加载全站配色和可选的留言板样式，再通过 head 插槽加载布局和页面样式。
 ---
 <!doctype html>
@@ -27,6 +44,9 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={bodoniModa700} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={cormorantGaramond600Italic} as="font" type="font/woff2" crossorigin="anonymous" />
+    <style is:inline set:html={latinFontCss}></style>
     <title>{title}</title>
     <link rel="alternate" type="application/rss+xml" title="The Time Forever" href="/rss.xml" />
     <link rel="icon" href="/images/favicon.png?v=4" type="image/png" sizes="192x192" />
@@ -55,7 +75,7 @@ const {
 
     <script is:inline src="/assets/js/theme-toggle.js?v=20261222-giscus" defer></script>
     {guestbook && (
-      <script is:inline src="/assets/js/guestbook.js?v=20261222-giscus" defer></script>
+      <script is:inline src="/assets/js/guestbook.js?v=20261222-font-optional" defer></script>
     )}
     {particleField && (
       <script is:inline src="/assets/js/particle-field.js?v=20260723-refactor" defer></script>

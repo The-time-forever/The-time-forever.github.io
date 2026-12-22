@@ -9,6 +9,27 @@
   const retry = panel.querySelector('.guestbook-retry');
   let opener;
   let timeout;
+  let opening = false;
+  const guestbookFont = '400 1em "Pinyon Script"';
+
+  function loadGuestbookFont() {
+    if (!document.fonts?.load) return Promise.resolve();
+    return document.fonts.load(guestbookFont, 'Guestbook').catch(() => []);
+  }
+
+  function scheduleGuestbookFont() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => loadGuestbookFont(), { timeout: 2000 });
+    } else {
+      setTimeout(() => loadGuestbookFont(), 1200);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleGuestbookFont, { once: true });
+  } else {
+    scheduleGuestbookFont();
+  }
 
   function loadDiscussion() {
     retry.hidden = true;
@@ -42,16 +63,36 @@
     loadDiscussion();
   });
 
-  triggers.forEach(trigger => trigger.addEventListener('click', event => {
-    event.preventDefault();
-    opener = trigger;
-    trigger.setAttribute('aria-expanded', 'true');
-    panel.inert = false;
-    panel.setAttribute('aria-hidden', 'false');
-    panel.showModal();
-    close.focus({ preventScroll: true });
-    if (!frame.hasAttribute('src')) loadDiscussion();
-  }));
+  async function openPanel(trigger) {
+    if (opening) return;
+    opening = true;
+    try {
+      // 空闲预热通常已完成；冷缓存点击时最多等待一小段时间，让题字字体首帧就位。
+      await Promise.race([
+        loadGuestbookFont(),
+        new Promise(resolve => setTimeout(resolve, 150)),
+      ]);
+      opener = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.inert = false;
+      panel.setAttribute('aria-hidden', 'false');
+      panel.showModal();
+      close.focus({ preventScroll: true });
+      if (!frame.hasAttribute('src')) loadDiscussion();
+    } finally {
+      opening = false;
+    }
+  }
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('pointerenter', loadGuestbookFont);
+    trigger.addEventListener('focusin', loadGuestbookFont);
+    trigger.addEventListener('touchstart', loadGuestbookFont, { passive: true });
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      openPanel(trigger);
+    });
+  });
 
   close.addEventListener('click', () => panel.close());
   panel.addEventListener('click', event => {
