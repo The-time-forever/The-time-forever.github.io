@@ -4,7 +4,6 @@ import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { getPostUrl } from '../utils/permalink';
 import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/images/homepage/hero-calendar-desktop.jpg';
-import heroMobile from '../assets/images/homepage/hero-calendar-mobile.jpg';
 import calendar from '../data/calendar.json';
 import banner from '../assets/images/homepage/featured-portrait.png';
 
@@ -13,9 +12,9 @@ const calendarAlt = calendar.year
   : `《绝区零》${calendar.month}月官方月历壁纸`;
 
 // 为移动端首图生成 WebP 响应式 srcset（通过 getImage 走 Astro 图片优化管线）
-const mobileWidths = [375, 480, 640, 760];
+const mobileWidths = [375, 480, 640, 760, 1080, 1290];
 const mobileImages = await Promise.all(
-  mobileWidths.map((w) => getImage({ src: heroMobile, width: w, format: 'webp', quality: 75 }))
+  mobileWidths.map((w) => getImage({ src: heroDesktop, width: w, format: 'webp', quality: 75 }))
 );
 const mobileSrcset = mobileImages.map((img, i) => `${img.src} ${mobileWidths[i]}w`).join(', ');
 
@@ -62,7 +61,7 @@ function getExcerpt(post: (typeof allPosts)[number]): string {
 <EditorialLayout title="The Time Forever" activeKey="home">
   <Fragment slot="head">
     <meta name="description" content="The Time Forever — 记录生活、学习与思考" />
-    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-portrait-fit" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261222-calendar-landscape" />
   </Fragment>
   <main>
     <section class="hero" aria-label="首页主视觉">
@@ -70,14 +69,14 @@ function getExcerpt(post: (typeof allPosts)[number]): string {
         <source
           media="(max-width: 600px)"
           srcset={mobileSrcset}
-          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+          sizes="(max-width: 1304px) 92vw, 1200px"
         />
         <Image
           class="hero-media"
           src={heroDesktop}
           alt={calendarAlt}
           widths={[640, 1280, 1920, 2560]}
-          sizes="(max-width: 600px) 100vw, (max-width: 1320px) 92vw, 1200px"
+          sizes="(max-width: 1304px) 92vw, 1200px"
           format="webp"
           quality={75}
           loading="eager"

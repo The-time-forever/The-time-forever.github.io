@@ -73,7 +73,7 @@ li { grid-template-columns: 14% 1fr; }
 }
 
 @media (max-width: 600px) {
-  .hero-media { aspect-ratio: 1.35; object-position: 50% 38%; }
+  .hero { margin-top: 0; }
 }
 
 @media (max-width: 360px) {
