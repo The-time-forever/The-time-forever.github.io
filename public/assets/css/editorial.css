@@ -4,20 +4,6 @@
   --copy: color-mix(in srgb, var(--site-ink) 80%, var(--site-paper));
 }
 
-:root[data-theme='light'] {
-  --site-paper: #f8f6f0;
-  --site-ink: #201d1b;
-  --site-accent: #a63828;
-  --site-muted: #69625b;
-}
-
-:root[data-theme='dark'] {
-  --site-paper: #1c1918;
-  --site-ink: #f1ebe1;
-  --site-accent: #f08b76;
-  --site-muted: #b7aaa1;
-}
-
 * { box-sizing: border-box; }
 body {
   margin: 0;

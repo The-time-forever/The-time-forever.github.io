@@ -19,9 +19,7 @@ const {
   busuanzi = false,
 } = Astro.props;
 
-// 全站共用的 CSS / favicon 由 BaseLayout 集中注入，页面只需在 <slot name="head" />
-// 里追加页面专属样式。site-tokens.css 承载浅 / 深色 CSS 变量与基础 token，
-// 是 BaseLayout 唯一加载的样式表；页面样式通过 slot 顺序排在它之后以保证可覆盖。
+// 先加载全站配色和可选的留言板样式，再通过 head 插槽加载布局和页面样式。
 ---
 <!doctype html>
 <html lang={lang} data-theme="light">
@@ -32,7 +30,7 @@ const {
     <title>{title}</title>
     <link rel="alternate" type="application/rss+xml" title="The Time Forever" href="/rss.xml" />
     <link rel="icon" href="/images/favicon.png?v=4" type="image/png" sizes="192x192" />
-    <link rel="stylesheet" href="/assets/css/site-tokens.css?v=20260723-refactor" />
+    <link rel="stylesheet" href="/assets/css/site-tokens.css?v=20261222-palette" />
     {guestbook && (
       <link rel="stylesheet" href="/assets/css/guestbook.css?v=20261222-script" />
     )}
