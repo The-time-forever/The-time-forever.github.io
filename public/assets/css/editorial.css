@@ -97,7 +97,7 @@ i { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
 }
 
 .nav a { padding: 14px 3px; position: relative; }
-.nav [target]::after { content: ' ↗'; font-family: sans-serif; }
+.nav [target]::after { content: ' \2197\FE0E'; font-family: sans-serif; }
 .nav [aria-current]::after {
   content: '';
   position: absolute;

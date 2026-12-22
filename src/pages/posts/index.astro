@@ -67,7 +67,7 @@ const categories = [
                       <h3>{data.title}</h3>
                       <p>{[...cats, ...tags.slice(0, 3)].join(' · ')}</p>
                     </div>
-                    <span aria-hidden="true">{data.redirect_to ? '↗' : '→'}</span>
+                    <span aria-hidden="true">{data.redirect_to ? '↗\uFE0E' : '→'}</span>
                   </a>
                 </li>
               );

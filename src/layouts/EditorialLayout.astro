@@ -25,7 +25,7 @@ const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
 ---
 <BaseLayout title={title} guestbook busuanzi>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/css/editorial.css?v=20261222-letter" />
+    <link rel="stylesheet" href="/assets/css/editorial.css?v=20261221-textarrow" />
     <slot name="head" />
   </Fragment>
   <div class="edition" id="top">
@@ -42,7 +42,7 @@ const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
       <a class="signature" href="#top">The Time Forever ↑</a>
       <i>All the world's a stage, and all the men and women merely players.</i>
       <SiteStats variant="homepage" />
-      <a href="/rss.xml">RSS ↗</a>
+      <a href="/rss.xml">{'RSS ↗\uFE0E'}</a>
     </footer>
   </div>
 </BaseLayout>
