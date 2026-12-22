@@ -80,7 +80,7 @@ main button { cursor: pointer; }
 #post-search::placeholder { color: var(--site-muted); }
 .search-close { width: 44px; }
 .search-close svg { width: 22px; }
-.filters { gap: min(4vw, 56px); }
+.filters { width: 100%; gap: 0; justify-content: space-between; }
 .filters button {
   display: inline-flex;
   align-items: baseline;
@@ -140,7 +140,7 @@ li:first-child .entry { padding-top: 8px; }
   .search-trigger i { display: none; }
   #archive-search:not([hidden]) { padding-block: 6px; margin-bottom: 4px; }
   #post-search { font-size: 16px; }
-  .filters { width: 100%; gap: 0; justify-content: space-between; padding-bottom: 4px; }
+  .filters { padding-bottom: 4px; }
   .filters button { font-size: clamp(13px, 3.7vw, 16px); gap: .32em; }
   .filters button i { font-size: .74em; letter-spacing: .04em; }
   .year-group:not([hidden]) { display: block; margin-block: 0; scroll-margin-top: 0; }
