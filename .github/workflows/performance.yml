@@ -1,0 +1,32 @@
+name: Weekly performance monitor
+
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  weak-network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run perf:monitor
+      - name: Save performance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weak-network-${{ github.run_attempt }}
+          path: .astro/performance/*.json
+          include-hidden-files: true
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,16 @@
+{
+  "assetsKiB": { "html": 200, "fontCss": 150, "otherCss": 48, "scripts": 64, "mathjax": 2150, "icon": 12 },
+  "pages": {
+    "home":    { "path": "/", "limitKiB": 350, "baselineKiB": 204.1 },
+    "archive": { "path": "/posts/", "limitKiB": 300, "baselineKiB": 175.4 },
+    "about":   { "path": "/about/", "limitKiB": 300, "baselineKiB": 218.6 },
+    "error":   { "path": "/404.html", "limitKiB": 180, "baselineKiB": 85.1 },
+    "article": { "path": "/posts/2026/11/03/critical-thinking-with-agents/", "limitKiB": 500, "baselineKiB": 333.6 },
+    "tabs":    { "path": "/posts/2026/09/15/deepseek-api-guide/", "limitKiB": 500, "baselineKiB": 400.3 },
+    "diagram": { "path": "/posts/2026/07/28/project-frontend-backend-guide/", "limitKiB": 420, "baselineKiB": 241 },
+    "math":    { "path": "/posts/2025/12/07/complex-analysis-and-integral-transforms/", "limitKiB": 2600, "baselineKiB": 1573.2 }
+  },
+  "growthWarningPercent": 15,
+  "warnings": { "lcp": 2500, "shiftSum": 0.1, "longest": 100 },
+  "weak": { "downloadMbps": 4, "uploadMbps": 1, "latencyMs": 150, "cpuRate": 4, "runs": 3 }
+}

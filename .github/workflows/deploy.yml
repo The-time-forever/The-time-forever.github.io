@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PERF_REVISION: ${{ inputs.revision || github.sha }}
     permissions:
       contents: read
     steps:
@@ -41,6 +43,19 @@ jobs:
         run: npm run build
         env:
           ASTRO_BASE: ${{ steps.pages.outputs.base_path }}
+      - name: Check performance budgets and cross-page cache
+        run: |
+          node --test scripts/tests/performance.test.mjs
+          npm run perf:check
+      - name: Save performance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-${{ github.run_attempt }}
+          path: .astro/performance/*.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

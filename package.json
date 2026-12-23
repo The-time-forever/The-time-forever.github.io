@@ -5,7 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run perf:assets",
+    "perf:assets": "node scripts/check-assets.mjs",
+    "perf:check": "node scripts/performance-lab.mjs",
+    "perf:monitor": "node scripts/performance-lab.mjs --weak",
     "preview": "astro preview",
     "astro": "astro"
   },
