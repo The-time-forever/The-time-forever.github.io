@@ -1,5 +1,95 @@
 <script is:inline>
   MathJax = {
+    startup: {
+      typeset: false,
+      async pageReady() {
+        await MathJax.startup.defaultPageReady();
+        const prose = document.querySelector('.prose');
+        if (!prose) return;
+
+        // 以完整段落、列表和表格为单位，避免拆开跨节点的公式。
+        const pending = new Map();
+        for (const block of prose.children) {
+          const marks = block.textContent.match(/\$+|\\[()\[\]]/g);
+          if (marks) pending.set(block, Math.ceil(marks.length / 2));
+        }
+        if (!pending.size) return;
+
+        function markWide(blocks) {
+          for (const block of blocks) {
+            for (const svg of block.querySelectorAll('mjx-container:not([display]) > svg[width$="ex"]')) {
+              if (parseFloat(svg.getAttribute('width')) >= 28) {
+                svg.parentElement.classList.add('wide-formula');
+              }
+            }
+          }
+        }
+
+        const nearby = new Map();
+        let observer;
+
+        // 打印预览不等待异步任务。全文查找也需要稳定的文本和页面高度。
+        function finish() {
+          if (!pending.size) return;
+          observer?.disconnect();
+          nearby.clear();
+          const blocks = [...pending.keys()];
+          MathJax.typeset(blocks);
+          markWide(blocks);
+          pending.clear();
+        }
+
+        if (!('IntersectionObserver' in window) || matchMedia('print').matches) {
+          finish();
+          return;
+        }
+
+        async function renderNearby() {
+          while (nearby.size) {
+            const batch = [];
+            let count = 0;
+            // 跳到文章中段时，先处理实际可见的内容，再补上下两侧。
+            const visible = [...nearby.values()].some(Boolean);
+            for (const [block, inView] of nearby) {
+              if (visible && !inView) continue;
+              nearby.delete(block);
+              observer.unobserve(block);
+              batch.push(block);
+              count += pending.get(block);
+              pending.delete(block);
+              if (count >= 12) break;
+            }
+            await MathJax.typesetPromise(batch);
+            markWide(batch);
+            if (nearby.size) {
+              if (window.scheduler?.yield) await window.scheduler.yield();
+              else await new Promise(resolve => setTimeout(resolve, 0));
+            }
+          }
+        }
+
+        // 提前约一屏排版。快速跳过的段落从队列移除，回滚时再触发。
+        window.addEventListener('beforeprint', finish);
+        document.addEventListener('keydown', event => {
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') finish();
+        });
+        // MathJax 共用字形缓存，串行提交。启动只等待第一轮可见内容。
+        let queue = Promise.resolve();
+        await new Promise(resolve => {
+          observer = new IntersectionObserver(entries => {
+            for (const { target, isIntersecting, boundingClientRect } of entries) {
+              if (!pending.has(target)) continue;
+              if (isIntersecting) nearby.set(target, boundingClientRect.bottom > 0 && boundingClientRect.top < innerHeight);
+              else nearby.delete(target);
+            }
+            queue = queue.then(renderNearby);
+            resolve(queue);
+            queue = queue.catch(error => console.error('MathJax', error));
+          }, { rootMargin: '900px 0px' });
+          for (const block of pending.keys()) observer.observe(block);
+        });
+      }
+    },
     tex: {
       inlineMath: [["$", "$"], ["\\(", "\\)"]],
       displayMath: [["$$", "$$"], ["\\[", "\\]"]],
