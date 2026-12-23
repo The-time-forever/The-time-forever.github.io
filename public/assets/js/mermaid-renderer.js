@@ -187,6 +187,51 @@
         };
 
 document.addEventListener('DOMContentLoaded', function() {
+            const diagrams = document.querySelectorAll('.mermaid[data-light][data-dark]');
+            if (diagrams.length) {
+                const nearby = new Set();
+                async function show(node, theme) {
+                    const url = node.dataset[theme];
+                    if (node.dataset.requested === url) return;
+                    node.dataset.requested = url;
+                    try {
+                        const response = await fetch(url, { mode: 'same-origin' });
+                        if (!response.ok) throw Error(response.status);
+                        const svg = await response.text();
+                        if (node.dataset.requested !== url) return;
+                        if (!svg.startsWith('<svg ')) throw Error('Invalid diagram');
+                        node.innerHTML = svg;
+                    } catch {
+                        if (node.dataset.requested !== url) return;
+                        delete node.dataset.requested;
+                        const image = new Image();
+                        image.alt = '图表加载失败';
+                        image.src = url;
+                        node.replaceChildren(image);
+                    }
+                }
+                const currentTheme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+                window.renderMermaidForTheme = theme => nearby.forEach(node => show(node, theme));
+                // 打印时也要包含尚未滚动到的图。
+                window.addEventListener('beforeprint', () => {
+                    diagrams.forEach(node => show(node, currentTheme()));
+                });
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver(entries => {
+                        for (const { target, isIntersecting } of entries) {
+                            if (isIntersecting) {
+                                nearby.add(target);
+                                show(target, currentTheme());
+                            } else nearby.delete(target);
+                        }
+                    }, { rootMargin: '600px' });
+                    diagrams.forEach(node => observer.observe(node));
+                } else {
+                    diagrams.forEach(node => nearby.add(node));
+                    window.renderMermaidForTheme(currentTheme());
+                }
+                return;
+            }
             // 同时兼容原始 Markdown 输出和 Shiki 的 pre[data-language="mermaid"] 输出。
             document.querySelectorAll('pre code.language-mermaid, pre[data-language="mermaid"] > code').forEach(function(block) {
                 const code = block.textContent;

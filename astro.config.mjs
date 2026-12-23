@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import pageFonts from './scripts/page-fonts.mjs';
+import diagrams from './scripts/diagrams.mjs';
+import mathjax from './scripts/mathjax.mjs';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkToc from 'remark-toc';
@@ -12,7 +14,7 @@ import remarkMathPassthrough from './src/utils/remark-math-passthrough.ts';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://the-time-forever.github.io',
-  integrations: [sitemap(), pageFonts()],
+  integrations: [sitemap(), pageFonts(), diagrams(), mathjax()],
   markdown: {
     processor: unified({
       remarkPlugins: [
