@@ -17,20 +17,6 @@
     return document.fonts.load(guestbookFont, 'Guestbook').catch(() => []);
   }
 
-  function scheduleGuestbookFont() {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => loadGuestbookFont(), { timeout: 2000 });
-    } else {
-      setTimeout(() => loadGuestbookFont(), 1200);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scheduleGuestbookFont, { once: true });
-  } else {
-    scheduleGuestbookFont();
-  }
-
   function loadDiscussion() {
     retry.hidden = true;
     status.hidden = false;
@@ -67,7 +53,7 @@
     if (opening) return;
     opening = true;
     try {
-      // 空闲预热通常已完成；冷缓存点击时最多等待一小段时间，让题字字体首帧就位。
+      // 悬停/聚焦预热通常已完成；冷缓存点击时最多等待一小段时间，让题字字体首帧就位。
       await Promise.race([
         loadGuestbookFont(),
         new Promise(resolve => setTimeout(resolve, 150)),

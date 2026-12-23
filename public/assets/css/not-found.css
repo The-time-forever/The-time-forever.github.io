@@ -29,12 +29,12 @@
 
 .not-found h1 {
   margin-block: 12px 18px;
-  font: 400 clamp(44px, 5vw, 68px)/1.2 'Zhuque Fangsong', var(--serif);
+  font: 400 clamp(44px, 5vw, 68px)/1.2 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif);
 }
 
 .error-description {
   color: var(--site-muted);
-  font: clamp(15px, 1.4vw, 18px)/1.8 'LXGW Neo XiHei', sans-serif;
+  font: clamp(15px, 1.4vw, 18px)/1.8 'LXGW Neo XiHei Page', 'LXGW Neo XiHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   text-wrap: balance;
 }
 

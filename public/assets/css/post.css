@@ -6,7 +6,7 @@
   --hairline: color-mix(in srgb, var(--text) 25%, transparent);
   --wash: color-mix(in srgb, var(--text) 5%, var(--bg));
   --mono: 'IBM Plex Mono', Consolas, monospace;
-  --sans: 'LXGW Neo XiHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --sans: 'LXGW Neo XiHei Page', 'LXGW Neo XiHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   width: min(100%, 790px);
   margin: clamp(28px, 4vw, 56px) auto 0;
   font-family: var(--sans);
@@ -51,7 +51,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 400 30px 'Zhuque Fangsong', var(--serif);
+  font: 400 30px 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif);
   cursor: pointer;
   list-style: none;
 }

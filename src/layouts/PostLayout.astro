@@ -19,7 +19,7 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
 <EditorialLayout title={title + ' | The Time Forever'} activeKey="posts">
   <Fragment slot="head">
     {description && <meta name="description" content={description} />}
-    <link rel="stylesheet" href="/assets/css/post.css?v=20261221-note" />
+    <link rel="stylesheet" href="/assets/css/post.css?v=20261222-font-subsets" />
     <script is:inline src="/assets/js/code-copy.js?v=20261222-prose" defer></script>
     {math && (
       <>
@@ -56,6 +56,12 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
         <aside class="outline">
           <details open>
             <summary>目录 <i lang="en">Contents</i></summary>
+            {/* 在目录项和正文绘制前确定初始状态，避免窄屏首帧展开后再折叠。 */}
+            <script is:inline>
+              if (matchMedia('(max-width: 960px)').matches) {
+                document.currentScript.parentElement.open = false;
+              }
+            </script>
             <nav aria-label="文章目录">
               {sections.map(({ slug, text }, index) => (
                 <a href={'#' + slug}>
@@ -107,7 +113,6 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
       }
     }
 
-    outline.open = !narrow.matches;
     narrow.addEventListener('change', () => { outline.open = !narrow.matches; });
     outline.addEventListener('click', event => {
       if (narrow.matches && (event.target as Element).closest('a')) outline.open = false;

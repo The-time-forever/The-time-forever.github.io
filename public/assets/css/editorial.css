@@ -1,5 +1,5 @@
 :root {
-  --serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --serif: 'Noto Serif SC Page', 'Noto Serif SC', 'Songti SC', SimSun, serif;
   --display: 'Bodoni Moda', 'Times New Roman', serif;
   --copy: color-mix(in srgb, var(--site-ink) 80%, var(--site-paper));
 }

@@ -5,22 +5,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteStats from '../components/SiteStats.astro';
 import SiteTopbar from '../components/SiteTopbar.astro';
 import avatar from '../assets/images/avatar/avatar.png';
-import '@fontsource/noto-serif-sc/700.css';
-import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css';
-import 'cn-fontsource-lxgw-neo-xi-hei-regular/font.css';
 
 interface Props {
   title: string;
   activeKey?: 'home' | 'posts' | 'about';
 }
-const { title, activeKey } = Astro.props;
+const {
+  title,
+  activeKey,
+} = Astro.props;
 const Brand = activeKey === 'home' ? 'h1' : 'div';
 const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
   .toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
 ---
-<BaseLayout title={title} guestbook busuanzi>
+<BaseLayout
+  title={title}
+  guestbook
+  busuanzi
+>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/css/editorial.css?v=20261222-palette" />
+    <link rel="stylesheet" href="/assets/css/editorial.css?v=20261222-font-subsets" />
     <slot name="head" />
   </Fragment>
   <div class="edition" id="top">

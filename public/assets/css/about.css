@@ -5,7 +5,7 @@ main {
   gap: min(3vw, 38px);
   padding-block: clamp(24px, 3vw, 42px);
   border-bottom: 1px solid;
-  font: 16px/1.8 'LXGW Neo XiHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font: 16px/1.8 'LXGW Neo XiHei Page', 'LXGW Neo XiHei', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 main :is(ul, dl, dd, figure) { list-style: none; padding: 0; margin: 0; }
 main i { font: italic 600 .8em/1 'Cormorant Garamond', Georgia, serif; color: var(--site-accent); }
@@ -17,7 +17,7 @@ main i { font: italic 600 .8em/1 'Cormorant Garamond', Georgia, serif; color: va
 h1 {
   display: flex;
   align-items: center;
-  font: 400 clamp(26px, 15cqi, 46px)/1.2 'Zhuque Fangsong', var(--serif);
+  font: 400 clamp(26px, 15cqi, 46px)/1.2 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif);
 }
 h1 i { font-size: .64em; white-space: nowrap; }
 h1 i::before {
