@@ -5,7 +5,9 @@ import artwork from '../assets/images/about/signal-search.png';
 
 <button class="signal" type="button" aria-label="播放调频出金动画" disabled>
   <span>
-    <Image src={artwork} alt="十台电视同时显示金色 S" width={660} format="webp" quality={94} loading="eager" />
+    <Image src={artwork} alt="十台电视同时显示金色 S" width={660}
+      widths={[175, 250, 350, 500, 660]} sizes="(max-width: 740px) 175px, 250px"
+      format="webp" quality={88} loading="eager" />
     <canvas width="660" height="660" aria-hidden="true"></canvas>
   </span>
 </button>

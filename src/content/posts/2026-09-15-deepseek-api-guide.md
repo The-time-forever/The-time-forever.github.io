@@ -866,7 +866,7 @@ npm create astro@latest
 <div class="tab-panel" id="tab-panel-prereq-claude" role="tabpanel" aria-labelledby="tab-btn-prereq-claude" hidden>
 
 <figure>
-<img src="/post-images/2026-09-15-deepseek-api-guide/claude-code-interface.png" alt="Claude Code 官方界面">
+<img src="/post-images/2026-09-15-deepseek-api-guide/claude-code-interface.png" width="2880" height="1620" loading="lazy" decoding="async" alt="Claude Code 官方界面">
 <figcaption>图片来源：<a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Anthropic Claude Code</a></figcaption>
 </figure>
 
@@ -1036,7 +1036,7 @@ npm uninstall -g @anthropic-ai/claude-code
 <div class="tab-panel" id="tab-panel-prereq-codex" role="tabpanel" aria-labelledby="tab-btn-prereq-codex" hidden>
 
 <figure>
-<img src="/post-images/2026-09-15-deepseek-api-guide/codex-app-basic-light.webp" alt="Codex App 界面">
+<img src="/post-images/2026-09-15-deepseek-api-guide/codex-app-basic-light.webp" width="3600" height="2026" loading="lazy" decoding="async" alt="Codex App 界面">
 <figcaption>图片来源：<a href="https://chatgpt.com/codex" target="_blank" rel="noopener noreferrer">OpenAI Codex</a></figcaption>
 </figure>
 
@@ -1152,7 +1152,7 @@ where.exe codex   # Windows
 <div class="tab-panel" id="tab-panel-config-claude" role="tabpanel" aria-labelledby="tab-btn-config-claude">
 
 <figure>
-<img src="/post-images/2026-09-15-deepseek-api-guide/claude-code-terminal.png" alt="Claude Code 终端界面">
+<img src="/post-images/2026-09-15-deepseek-api-guide/claude-code-terminal.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Claude Code 终端界面">
 <figcaption>图片来源：<a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener noreferrer">Anthropic Claude Code</a></figcaption>
 </figure>
 
@@ -1397,7 +1397,7 @@ claude --effort max    # 全程用 max
 <div class="tab-panel" id="tab-panel-config-codex" role="tabpanel" aria-labelledby="tab-btn-config-codex" hidden>
 
 <figure>
-<img src="/post-images/2026-09-15-deepseek-api-guide/codex-app-basic-light.webp" alt="Codex App 界面">
+<img src="/post-images/2026-09-15-deepseek-api-guide/codex-app-basic-light.webp" width="3600" height="2026" loading="lazy" decoding="async" alt="Codex App 界面">
 <figcaption>图片来源：<a href="https://chatgpt.com/codex" target="_blank" rel="noopener noreferrer">OpenAI Codex</a></figcaption>
 </figure>
 
