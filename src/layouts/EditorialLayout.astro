@@ -4,6 +4,7 @@ import calendar from '../data/calendar.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteStats from '../components/SiteStats.astro';
 import SiteTopbar from '../components/SiteTopbar.astro';
+import ContentFonts from '../components/ContentFonts.astro';
 import avatar from '../assets/images/avatar/avatar.png';
 
 interface Props {
@@ -36,6 +37,7 @@ const month = new Date(Date.UTC(2000, calendar.month - 1, 1))
       <Brand slot="brand" class="masthead"><a href={activeKey === 'home' ? '#top' : '/'}>The Time Forever</a></Brand>
       <time slot="issue" datetime={calendar.year_month}>{month}. {calendar.year}</time>
     </SiteTopbar>
+    {activeKey !== 'home' && <ContentFonts />}
     <slot />
     <footer>
       <a class="signature" href="#top">The Time Forever ↑</a>

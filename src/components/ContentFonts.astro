@@ -1,0 +1,11 @@
+{/* 在需要正文字体的位置应用已预加载的样式表，页眉可以独立绘制。 */}
+{import.meta.env.PROD && (
+  <Fragment>
+    <template data-content-fonts="auto"></template>
+    <script is:inline>
+      for (const font of document.fonts) {
+        if (font.display === 'block' && font.status === 'unloaded') font.load().catch(() => {});
+      }
+    </script>
+  </Fragment>
+)}

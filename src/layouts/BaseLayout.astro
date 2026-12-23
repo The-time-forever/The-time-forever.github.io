@@ -50,7 +50,7 @@ const fontFaceCss = `
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="page-fonts" content="auto" />
-    <style is:inline set:html={fontFaceCss}></style>
+    {import.meta.env.DEV && <style is:inline set:html={fontFaceCss}></style>}
     <title>{title}</title>
     <link rel="alternate" type="application/rss+xml" title="The Time Forever" href="/rss.xml" />
     <link rel="icon" href="/images/favicon.png?v=4" type="image/png" sizes="192x192" />
@@ -69,6 +69,14 @@ const fontFaceCss = `
     </script>
     {/* 页面专属 head 注入（页面 CSS、description 等） */}
     <slot name="head" />
+    {import.meta.env.PROD && (
+      <script is:inline>
+        // Start decoding inline subsets before the first layout. Network fonts stay lazy.
+        for (const font of document.fonts) {
+          if (font.display === 'block') font.load().catch(() => {});
+        }
+      </script>
+    )}
   </head>
   <body>
     {busuanzi && <BusuanziScript />}
