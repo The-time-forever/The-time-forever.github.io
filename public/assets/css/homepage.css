@@ -1,5 +1,5 @@
 h3, .section-topline a { font-family: var(--serif); }
-.section-topline, h2, .meta { display: flex; align-items: center; }
+.section-topline, main h2, .meta { display: flex; align-items: center; }
 .hero { margin-block: clamp(20px, 2.2vw, 32px) clamp(26px, 3vw, 44px); }
 .hero-media { aspect-ratio: 2.18; object-fit: cover; object-position: top; }
 
@@ -10,9 +10,9 @@ h3, .section-topline a { font-family: var(--serif); }
   border-bottom: 2px solid;
 }
 
-h2 { font: 400 clamp(30px, 3.8vw, 50px)/1.25 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif); }
-h2 i { font: italic 600 .49em/1.25 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; }
-h2 i::before, .meta time::after {
+main h2 { font: 400 clamp(30px, 3.8vw, 50px)/1.25 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif); }
+main h2 i { font: italic 600 .49em/1.25 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; }
+main h2 i::before, .meta time::after {
   content: '';
   display: inline-block;
   height: 1.55em;
@@ -57,7 +57,7 @@ li { grid-template-columns: 14% 1fr; }
 @media (max-width: 700px) {
   .hero { margin-block: 16px 22px; }
   .section-topline { padding-bottom: 10px; }
-  h2 { font-size: 26px; }
+  main h2 { font-size: 26px; }
   .section-topline a, .eyeline { font-size: 12px; }
   .section-topline span { font-size: 17px; }
   .featured-post { grid-template-columns: 1fr clamp(64px, 20vw, 104px); gap: 0 14px; padding-top: 18px; }
@@ -77,5 +77,5 @@ li { grid-template-columns: 14% 1fr; }
 }
 
 @media (max-width: 360px) {
-  h2 i { display: none; }
+  main h2 i { display: none; }
 }

@@ -50,19 +50,28 @@ html:has(#guestbook-panel[open]) { overflow: hidden; }
   scrollbar-color: var(--site-muted) transparent;
 }
 .letterhead {
+  --stamp-size: clamp(70px, 16vw, 96px);
   position: relative;
   padding: 40px 0;
   border-bottom: 2px solid;
   margin-bottom: 26px;
 }
-.letterhead h2 { font: 400 clamp(34px, 8vw, 52px)/1.25 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif); }
+.letterhead h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .4em;
+  /* Reserve space for the rotated stamp and its cancellation lines. */
+  padding-right: calc(1.85 * var(--stamp-size));
+  font: 400 clamp(34px, 8vw, 52px)/1.25 'Zhuque Fangsong Headings', 'Zhuque Fangsong', var(--serif);
+}
 .letterhead i { font: 400 .8em/1 'Pinyon Script', cursive; color: var(--site-accent); }
 .postmark {
   position: absolute;
   top: 50%;
   right: 6px;
   transform: translateY(-50%) rotate(10deg);
-  width: clamp(70px, 16vw, 96px);
+  width: var(--stamp-size);
   border: 2px dashed;
   padding: 6px;
   color: var(--site-accent);
@@ -88,7 +97,6 @@ html:has(#guestbook-panel[open]) { overflow: hidden; }
 }
 @media (max-width: 380px) {
   .letterhead { padding: 20px 0; }
-  .letterhead i { display: block; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #guestbook-panel[open] { animation: slide-in 240ms cubic-bezier(.22,.8,.25,1); }

@@ -67,8 +67,8 @@ h1 i::before {
 .links svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
 .chapter:not(:last-child) { padding-bottom: 26px; }
 .chapter + .chapter { border-top: 1px solid; padding-top: 22px; }
-h2 { font: 700 clamp(24px, 2.2vw, 30px)/1.25 var(--serif); margin-bottom: 18px; }
-h2 i { margin-left: .6em; }
+main h2 { font: 700 clamp(24px, 2.2vw, 30px)/1.25 var(--serif); margin-bottom: 18px; }
+main h2 i { margin-left: .6em; }
 .school { font: 700 20px/1.6 var(--serif); margin-bottom: 14px; }
 .school span { display: inline-block; font-size: .8em; margin-left: 1em; }
 .row { display: grid; grid-template-columns: 7em 1fr; }
