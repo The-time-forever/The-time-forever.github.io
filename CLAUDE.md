@@ -8,14 +8,16 @@ See `AGENTS.md` for repository conventions (project structure, coding style, com
 
 - `npm ci` — install exact locked dependencies (use before local verification and in CI).
 - `npm run dev` — start the Astro dev server.
-- `npm run build` — validate content collections and build the production site into `dist/`.
+- `npm run build` generates `dist/` and checks static asset budgets. Install Chrome for Mermaid prerendering and MathJax SVG subsetting.
+- `npm run perf:check` tests mobile loads and cross-page caching against the build. Use `npm run perf:monitor` for weak networks. See [performance checks](docs/Performance.md).
+- `node --test scripts/tests/performance.test.mjs scripts/tests/page-fonts.test.mjs` checks performance and font tooling.
 - `npm run preview` — serve the built `dist/` output for a final check.
 - `python -m pip install -r scripts/requirements-calendar.txt` — install the calendar updater dependency (Python 3.12+).
 - `python scripts/update_calendar.py --dry-run` — discover and validate the current Beijing month's official wallpaper pair. Add `--year YYYY --month M` together for a specific month.
 - `python scripts/update_calendar.py --build` — update the pair and metadata, with Astro build validation and rollback on failure.
 - `python -m unittest discover -s scripts/tests -v` — run the calendar updater failure-protection tests.
 
-There is no frontend lint or unit-test command configured. Run the Python tests when changing calendar update logic. For site changes, run `npm run build` and manually check `/`, `/posts/`, `/about/`, the not-found route, and any changed post page in a browser, including MathJax/Mermaid rendering if the post uses them.
+There is no frontend lint command configured. Run the Python tests when changing calendar update logic. For site changes, run `npm run build` and manually check `/`, `/posts/`, `/about/`, the not-found route, and any changed post page in a browser, including MathJax/Mermaid rendering if the post uses them.
 
 ## Architecture
 
@@ -33,7 +35,7 @@ This is a static blog: Astro (content collections) generating pages that were or
 - `src/layouts/BaseLayout.astro` is the outer HTML shell (sets `data-theme`, includes `ThemeInit`). `PostLayout.astro` wraps it for article pages and conditionally loads MathJax/Mermaid only when a post's frontmatter sets `math: true` / `mermaid: true` — don't load these globally, they're intentionally lazy/opt-in per post.
 - `src/pages/index.astro` (homepage) and `src/pages/posts/index.astro` (archive) both independently reimplement Jekyll template logic for excerpts, truncation, and category/tag display (e.g. `getExcerpt`, `truncate`, `computeCategories`, `computeSearch` in `index.astro`). These are duplicated per-page rather than shared utilities — that's intentional given each page's slightly different rendering needs, but keep it in mind when fixing a bug in one and checking whether the other has the same issue.
 - Static assets that need stable public URLs (site CSS/JS in `assets/`, images, favicon, per-post images in `post-images/`) live in `public/` and are referenced by absolute path with cache-busting query strings (e.g. `?v=20260723-refactor`) — bump the version string when changing a shared CSS/JS file so browsers pick up the change.
-- Mermaid is lazy-loaded: `mermaid-renderer.js` is the deferred script actually included in the page; it loads the (large, ~2.8MB) `mermaid.min.js` itself only when a diagram scrolls into view.
+- Production builds generate light and dark Mermaid SVGs and verify a shared MathJax subset against all math posts. The browser fetches nearby diagrams and typesets nearby formulas. Keep the original libraries available for development and build fallbacks.
 
 ### Third-party integrations
 
@@ -42,7 +44,7 @@ This is a static blog: Astro (content collections) generating pages that were or
 
 ### Deployment
 
-`.github/workflows/deploy.yml` builds on pushes to `main`, PRs, and manual dispatch (using `ASTRO_BASE` from `actions/configure-pages`). Pushes and manual runs on `main` deploy to GitHub Pages; PR runs only build. The optional manual `revision` input selects the verified commit to check out. Don't rely on `ASTRO_BASE` locally — it's only set in CI.
+`.github/workflows/deploy.yml` builds on pushes to `main`, PRs, and manual dispatch (using `ASTRO_BASE` from `actions/configure-pages`). Pushes and manual runs on `main` deploy to GitHub Pages; PR runs build and check mobile performance without deploying. The optional manual `revision` input selects the verified commit to check out. Don't rely on `ASTRO_BASE` locally — it's only set in CI.
 
 ### Calendar wallpaper updates
 

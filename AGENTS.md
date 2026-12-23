@@ -10,14 +10,16 @@ This repository is a static personal blog built with Astro and deployed to GitHu
 
 - `npm ci` installs the exact locked dependency tree; use it before local verification and in CI.
 - `npm run dev` starts the Astro development server.
-- `npm run build` validates content and generates the production site in `dist/`.
+- `npm run build` generates `dist/` and checks static asset budgets. Install Chrome for Mermaid prerendering and MathJax SVG subsetting.
+- `npm run perf:check` tests mobile loads and cross-page caching against the build. Use `npm run perf:monitor` for weak networks. See [performance checks](docs/Performance.md).
+- `node --test scripts/tests/performance.test.mjs scripts/tests/page-fonts.test.mjs` checks performance and font tooling.
 - `npm run preview` serves the already-built `dist/` output for a final browser check.
 - `python -m pip install -r scripts/requirements-calendar.txt` installs the calendar updater dependency (Python 3.12+).
 - `python scripts/update_calendar.py --dry-run` downloads and validates the current Beijing month's wallpaper pair without replacing site files. Supply `--year YYYY --month M` together to select another month.
 - `python scripts/update_calendar.py --build` updates the pair and metadata, runs the Astro build, and rolls back on build failure.
 - `python -m unittest discover -s scripts/tests -v` runs the calendar updater failure-protection tests.
 
-There is no frontend unit-test or lint command configured. Run the Python tests when changing calendar update logic. Before opening a PR, run `npm run build` and manually check `/`, `/posts/`, `/about/`, and the not-found route (for example, a nonexistent local URL), plus any changed article page. Check Mermaid or MathJax rendering when applicable. For responsive UI work, also check a narrow mobile viewport and confirm the document does not gain horizontal scrolling.
+There is no frontend lint command configured. Run the Python tests when changing calendar update logic. Before opening a PR, run `npm run build` and manually check `/`, `/posts/`, `/about/`, and the not-found route (for example, a nonexistent local URL), plus any changed article page. Check Mermaid or MathJax rendering when applicable. For responsive UI work, also check a narrow mobile viewport and confirm the document does not gain horizontal scrolling.
 
 ## Calendar Wallpaper Automation
 
@@ -45,7 +47,7 @@ The guestbook panel is rendered after the page slot and is `inert` while closed.
 
 Recent history uses concise, imperative messages, commonly with prefixes such as `feat:`, `fix:`, `refactor:`, and `chore:`. Follow that pattern; Chinese descriptions are acceptable when they are equally clear. Keep commits narrow and avoid bundling content edits with unrelated refactors.
 
-PRs should explain the user-visible change, link related issues when available, list verification performed, and include screenshots for visual changes. The deployment workflow builds every PR; pushes and manual deployment runs on `main` publish the site. PR runs only build.
+PRs should explain the user-visible change, link related issues when available, list verification performed, and include screenshots for visual changes. The deployment workflow builds every PR; pushes and manual deployment runs on `main` publish the site. PR runs build and check mobile performance without deploying.
 
 ## Security & Configuration
 
