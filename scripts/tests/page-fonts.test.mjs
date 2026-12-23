@@ -52,6 +52,24 @@ test('an unknown page gets current heading and body glyphs on every build', asyn
   }
 });
 
+test('shared glyphs beyond the smaller inline budget stay reusable across articles', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'astro-reading-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const han = create(await readFile('src/assets/fonts/lxgw-neo-xihei.woff2')).characterSet
+    .filter(c => c >= 0x4e00 && c < 0x9fff);
+  for (let i = 0; i < 3; i++) {
+    const text = String.fromCodePoint(...han.slice(i * 200, i * 200 + 180));
+    await writeFile(join(dir, i + '.html'), `<meta name="page-fonts" content="auto">
+      <template data-content-fonts="auto"></template>
+      <main class="story"><div class="prose"><p>${text}共同</p></div></main>`);
+  }
+  await pageFonts().hooks['astro:build:done']({ dir: pathToFileURL(dir), logger: console });
+  const $ = load(await readFile(join(dir, '0.html'), 'utf8'));
+  const css = async kind => readFile(join(dir, $(`link[rel="stylesheet"][href*="fonts-${kind}-"]`).attr('href')), 'utf8');
+  assert.match(await css('reading'), /U\+5171/);
+  assert.match(await css('page'), new RegExp('U\\+' + han[160].toString(16)));
+});
+
 test('shared sheets survive page-specific edits and use distinct glyph ranges', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'astro-shared-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

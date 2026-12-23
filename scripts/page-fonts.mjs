@@ -138,9 +138,9 @@ async function generate(dir, logger) {
     const intro = $('.prose').text().slice(0, 600);
     const lead = $('.topics,.byline,.outline,.archive-head,.archive-tools,.profile,.error-description').text()
       + intro + $('.entry,.featured-post,#articles li').slice(0, 7).text() + $('.resume').text().slice(0, 400);
-    const [firstSerif, moreSerif] = splitText(serifText + ($('.links').length ? '↗' : ''),
-      $('.topics a,.archive-link,.section-topline a,.filters,.intro p,.links,.error-actions').text()
-      + intro + $('main h3,.chapter h2,dt').slice(0, 9).text(), 125);
+    const serifLead = $('.topics a,.archive-link,.section-topline a,.filters,.intro p,.links,.error-actions').text()
+      + intro + $('main h3,.chapter h2,dt').slice(0, 9).text();
+    const [firstSerif, moreSerif] = splitText(serifText + ($('.links').length ? '↗' : ''), serifLead, 125);
     // 复制按钮由客户端创建，保留原页面字库对按钮文字的覆盖范围。
     const storyText = $('.story').text();
     const buttonText = code ? [...'已复制失败'].filter(c => storyText.includes(c)).join('') : '';
@@ -150,7 +150,7 @@ async function generate(dir, logger) {
       + '.intro p,.school,.links,.chapter h2,dt,.letterhead,.guestbook-header').remove();
     const bodyText = $('.story,.profile,.resume,.archive,.archive-tools,.archive-head,#archive-search,.error-description,.featured-post p,main li p,#guestbook-panel').text();
     const [start, rest] = splitText(bodyText + buttonText + '0123456789 次阅读 暂时无法加载留言，请稍后重试。', lead, 330);
-    return { article, title, masthead, nav, accents, firstSerif, moreSerif, start, rest };
+    return { article, title, masthead, nav, accents, firstSerif, moreSerif, start, rest, lead, serifLead };
   }
 
   const pages = [];
@@ -170,6 +170,11 @@ async function generate(dir, logger) {
   const articles = pages.filter(page => page.article);
   const sharedBody = frequentHan(articles, 'start', 'rest');
   const sharedSerif = frequentHan(articles, 'firstSerif', 'moreSerif');
+  // 共享字表使用较长的开头统计，单页只把靠前的字形内嵌到阻塞渲染的 CSS。
+  for (const page of articles) {
+    [page.start, page.rest] = splitText(page.start + page.rest, page.lead, 140);
+    [page.firstSerif, page.moreSerif] = splitText(page.firstSerif + page.moreSerif, page.serifLead, 55);
+  }
   let reading = '';
   if (sharedBody) reading += face('LXGW Neo XiHei Page', await subset(lxgw, sharedBody, true), 400, 'normal', rangeFor(sharedBody));
   if (sharedSerif) reading += await serif('Noto Serif SC Page', sharedSerif, true, rangeFor(sharedSerif));
