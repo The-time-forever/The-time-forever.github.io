@@ -22,3 +22,6 @@ __pycache__/
 
 # Keep original DataCamp certificates local
 /public/credentials/datacamp/*.pdf
+
+# Local tldraw source for the Harness post
+/docs/images/harness-figures.tldraw
