@@ -12,14 +12,20 @@ interface Props {
 
 const { post, headings } = Astro.props;
 const { title, date, author, categories, tags, description, math, mermaid, tabs } = post.data;
-const sections = headings.filter(heading => heading.depth === 2);
+// 笔记正文以书名开头，随后两级标题分别对应章和节。
+const isNote = categories?.includes('笔记');
+const contentHeadings = isNote && headings[0]?.depth === 1 ? headings.slice(1) : headings;
+const chapterDepth = isNote ? contentHeadings[0]?.depth ?? 2 : 2;
+const sections = contentHeadings.filter(({ depth }) =>
+  depth === chapterDepth || (isNote && depth === chapterDepth + 1)
+);
 // 分栏教程和已有正文目录的文章沿用自己的导航。
 const showOutline = !tabs && sections.length > 1 && !sections.some(heading => heading.text === '目录');
 ---
 <EditorialLayout title={title + ' | The Time Forever'} activeKey="posts">
   <Fragment slot="head">
     {description && <meta name="description" content={description} />}
-    <link rel="stylesheet" href="/assets/css/post.css?v=20261223-inline-math" />
+    <link rel="stylesheet" href="/assets/css/post.css?v=20261225-notes" />
     <script is:inline src="/assets/js/code-copy.js?v=20261222-prose" defer></script>
     {math && (
       <>
@@ -62,11 +68,11 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
                 document.currentScript.parentElement.open = false;
               }
             </script>
-            <nav aria-label="文章目录">
-              {sections.map(({ slug, text }, index) => (
-                <a href={'#' + slug}>
-                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  {text.replace(/^\d+[.、]\s+/, '')}
+            <nav aria-label="文章目录" class:list={{ 'note-outline': isNote }}>
+              {sections.map(({ slug, text, depth }, index) => (
+                <a href={'#' + slug} class:list={{ chapter: isNote && depth === chapterDepth }}>
+                  {!isNote && <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+                  {isNote ? text : text.replace(/^\d+[.、]\s+/, '')}
                 </a>
               ))}
             </nav>
@@ -101,6 +107,11 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
       headings.forEach((heading, i) => {
         if (heading && heading.getBoundingClientRect().top <= 90) current = i;
       });
+      // 最后一节较短时，滚到底也无法将标题移到视口顶部。
+      const remaining = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+      if (window.scrollY > 0 && remaining <= 48) {
+        current = headings.length - 1;
+      }
       if (current === active) return;
       links[active]?.removeAttribute('aria-current');
       active = current;
