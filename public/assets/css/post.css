@@ -81,6 +81,25 @@
 .outline .note-outline .chapter:not(:first-child) { margin-top: 10px; border-top: 1px solid var(--hairline); padding-top: 12px; }
 .outline [aria-current], .archive-link, .story-end a { color: var(--accent); }
 .outline [aria-current] { font-weight: 700; }
+@media (width > 960px) {
+  .outline nav { max-height: min(62vh, 100vh - 180px); }
+}
+.reading-progress:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--accent);
+  font: 13px/1.4 var(--mono);
+}
+.reading-progress::before {
+  content: '';
+  flex: 1;
+  height: 9px;
+  background: linear-gradient(to right, currentColor var(--read), var(--hairline) 0);
+  mask: linear-gradient(to right, black calc(100% - 2px), transparent 0) 0 0 / 5% 100%;
+}
+.reading-progress span { width: 4ch; text-align: right; }
 .archive-link, .story-end { font: 700 15px var(--serif); }
 .archive-link:hover, .story-end a:hover { text-decoration: underline; }
 
@@ -175,7 +194,18 @@ main { border-bottom: 1px solid; }
 
 @media (max-width: 960px) {
   .with-outline { display: block; width: min(100%, 790px); }
-  .outline { position: static; padding: 0; margin: 0; border: none; border-bottom: 1px solid var(--hairline); }
+  .outline { display: contents; }
+  .outline details { border-bottom: 1px solid var(--hairline); }
+  .reading-progress:not([hidden]) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-top: 0;
+    padding-block: 4px;
+    background: var(--bg);
+    font-size: 12px;
+  }
+  .reading-progress::before { height: 5px; }
   .outline summary { font-size: 22px; padding-block: 12px; }
   .outline i { font-size: 19px; }
   .outline nav { margin: 0; border-bottom: none; }

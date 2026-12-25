@@ -25,7 +25,7 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
 <EditorialLayout title={title + ' | The Time Forever'} activeKey="posts">
   <Fragment slot="head">
     {description && <meta name="description" content={description} />}
-    <link rel="stylesheet" href="/assets/css/post.css?v=20261225-notes" />
+    <link rel="stylesheet" href="/assets/css/post.css?v=20261225-reading" />
     <script is:inline src="/assets/js/code-copy.js?v=20261222-prose" defer></script>
     {math && (
       <>
@@ -78,6 +78,9 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
             </nav>
             <a class="archive-link" href="/posts/">← 文章归档</a>
           </details>
+          <div class="reading-progress" role="progressbar" aria-label="阅读进度" hidden>
+            <span></span>
+          </div>
         </aside>
       )}
       <div class="prose">
@@ -98,11 +101,22 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
   const outline = document.querySelector<HTMLDetailsElement>('.outline details');
   if (outline) {
     const narrow = window.matchMedia('(max-width: 960px)');
+    const progress = document.querySelector<HTMLElement>('.reading-progress')!;
+    const prose = document.querySelector<HTMLElement>('.story > .prose')!;
+    const percent = progress.querySelector('span')!;
     const links = [...outline.querySelectorAll<HTMLAnchorElement>('nav a')];
     const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
     let active = -1;
 
     function highlight() {
+      const end = prose.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      const value = end <= window.scrollY + 1 ? 100 : Math.floor(Math.max(0, window.scrollY) / end * 100);
+      if (progress.getAttribute('aria-valuenow') !== String(value)) {
+        progress.setAttribute('aria-valuenow', String(value));
+        percent.textContent = value + '%';
+        progress.style.setProperty('--read', percent.textContent);
+        progress.hidden = false;
+      }
       let current = -1;
       headings.forEach((heading, i) => {
         if (heading && heading.getBoundingClientRect().top <= 90) current = i;
@@ -128,7 +142,10 @@ const showOutline = !tabs && sections.length > 1 && !sections.some(heading => he
     outline.addEventListener('click', event => {
       if (narrow.matches && (event.target as Element).closest('a')) outline.open = false;
     });
+    outline.addEventListener('toggle', highlight);
     window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    new ResizeObserver(highlight).observe(prose);
     highlight();
   }
 </script>
