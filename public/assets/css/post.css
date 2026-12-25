@@ -76,6 +76,9 @@
   line-height: 1.6;
 }
 .outline nav span { color: var(--accent); font: 14px/1.7 var(--mono); }
+.outline .note-outline a { display: block; padding: 5px 0 5px 1em; }
+.outline .note-outline .chapter { padding-left: 0; font: 700 17px/1.6 var(--serif); }
+.outline .note-outline .chapter:not(:first-child) { margin-top: 10px; border-top: 1px solid var(--hairline); padding-top: 12px; }
 .outline [aria-current], .archive-link, .story-end a { color: var(--accent); }
 .outline [aria-current] { font-weight: 700; }
 .archive-link, .story-end { font: 700 15px var(--serif); }
