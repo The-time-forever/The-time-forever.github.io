@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { credentials, selectCredentials } from '../data/credentials';
 import avatar from '../assets/images/avatar/avatar.png';
 import SignalSearch from '../components/SignalSearch.astro';
 
@@ -30,49 +31,15 @@ const skillGroups = [
   { title: 'Agent 工具', items: ['Claude Code', 'Codex', 'OpenCode', 'Grok Build', 'Hermes', 'WorkBuddy'] },
 ];
 
-const credentialGroups = [
-  {
-    issuer: 'OpenAI Academy',
-    entries: [
-      {
-        title: 'AI Foundations',
-        href: 'https://www.credential.net/204574131',
-        issued: '2026-12-18',
-      },
-    ],
-  },
-  {
-    issuer: 'Claude Academy',
-    entries: [
-      {
-        title: 'Claude Code 101',
-        href: 'https://academy.claude.com/verify/11a303c93b25a06e80834571c4f6748d',
-        issued: '2026-10-12',
-      },
-      {
-        title: 'Introduction to Claude Cowork',
-        href: 'https://academy.claude.com/verify/fcf242d5150a615decee2d13507e6b73',
-        issued: '2026-10-12',
-      },
-      {
-        title: 'AI capabilities and limitations',
-        href: 'https://academy.claude.com/verify/deac4f7af02b90d88e60565b0cec797d',
-        issued: '2026-10-11',
-      },
-      {
-        title: 'AI Fluency: Framework and foundations',
-        href: 'https://academy.claude.com/verify/139a0b8c99617df0cb7af79ad327b759',
-        issued: '2026-10-11',
-      },
-    ],
-  },
-];
+const preview = selectCredentials(credentials);
+const credentialGroups = Array.from(Map.groupBy(preview, item => item.issuer),
+  ([issuer, entries]) => ({ issuer, entries }));
 ---
 
 <EditorialLayout title="关于我 · The Time Forever" activeKey="about">
   <Fragment slot="head">
     <meta name="description" content="关于我 — The Time Forever，西安交通大学自动化本科在读，记录一些学习过程，发表一些看法。" />
-    <link rel="stylesheet" href="/assets/css/about.css?v=20261223-guestbook" />
+    <link rel="stylesheet" href="/assets/css/about.css?v=20261225-credentials-heading" />
   </Fragment>
   <main>
     <section class="profile" aria-labelledby="about-title">
@@ -142,22 +109,30 @@ const credentialGroups = [
       </section>
 
       <section class="chapter" aria-labelledby="credentials-title">
-        <h2 id="credentials-title">课程证书<i lang="en">Credentials</i></h2>
+        <div class="credentials-heading">
+          <h2 id="credentials-title">课程证书<i lang="en">Credentials</i></h2>
+          {preview.length < credentials.length && (
+            <a class="all-credentials" href="/credentials/"><span>查看</span>全部证书（{credentials.length}）→</a>
+          )}
+        </div>
         <dl class="credentials">
           {credentialGroups.map(group => (
             <div class="issuer">
               <dt lang="en">{group.issuer}</dt>
               <dd>
                 <ul>
-                  {group.entries.map(entry => (
-                    <li>
-                      <a href={entry.href} target="_blank" rel="noreferrer">
-                        <span lang="en">{entry.title}</span>
-                        <time datetime={entry.issued} aria-label={'颁发日期 ' + entry.issued}>{entry.issued.replaceAll('-', '.')}</time>
-                        <span class="verify-arrow" aria-hidden="true">↗︎</span>
-                      </a>
-                    </li>
-                  ))}
+                  {group.entries.map(entry => {
+                    const Row = entry.href ? 'a' : 'div';
+                    return (
+                      <li>
+                        <Row {...(entry.href ? { href: entry.href, target: '_blank', rel: 'noreferrer' } : {})}>
+                          <span lang="en">{entry.title}</span>
+                          <time datetime={entry.issued} aria-label={'颁发日期 ' + entry.issued}>{entry.issued.replaceAll('-', '.')}</time>
+                          {entry.href && <span class="verify-arrow" aria-hidden="true">↗︎</span>}
+                        </Row>
+                      </li>
+                    );
+                  })}
                 </ul>
               </dd>
             </div>
@@ -165,7 +140,7 @@ const credentialGroups = [
         </dl>
       </section>
       <section class="chapter" aria-labelledby="wrapped-title">
-        <h2 id="wrapped-title">GitHub 年度回顾<i lang="en">Year in Review</i></h2>
+        <h2 id="wrapped-title">年度回顾<i lang="en">Year in Review</i></h2>
         <figure class="wrapped">
           <a href="https://git-wrapped.com/2026/The-time-forever" target="_blank" rel="noreferrer">
             <img id="wrapped-card"

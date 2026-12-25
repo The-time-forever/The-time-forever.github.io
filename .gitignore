@@ -19,3 +19,6 @@ dist/
 __pycache__/
 .calendar-update.lock
 .calendar-transaction/
+
+# Keep original DataCamp certificates local
+/public/credentials/datacamp/*.pdf
